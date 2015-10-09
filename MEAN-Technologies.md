@@ -3,7 +3,7 @@
  - Database: [MongoDB](https://www.mongodb.com/)
  - Backend Framework: [Express](http://expressjs.com/)
  - Frontend Framework: [AngularJS](https://angularjs.org/)
- - Test Frameworks: [Karma](http://karma-runner.github.io/0.13/index.html) & [Jasmin](http://jasmine.github.io/)
+ - Test Frameworks: [Karma](http://karma-runner.github.io/0.13/index.html) & [Jasmine](http://jasmine.github.io/)
 
 ## Infrastructure
 
