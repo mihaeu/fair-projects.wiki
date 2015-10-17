@@ -26,3 +26,8 @@
 
  - [WebStorm](https://www.jetbrains.com/webstorm/) (free for students, full integration and code completion for all JS frameworks, MongoDB admin, ...)
  - [Sublime Text 3](http://www.sublimetext.com/3) (free, lightweight and fast)
+
+## Coding Style
+
+ - [JavaScript Styleguide](http://google.github.io/styleguide/javascriptguide.xml)
+ - [AngularJS Styleguide](http://google.github.io/styleguide/angularjs-google-style.html)
