@@ -9,7 +9,8 @@
 
  - Object Modeling: [Mongoose](http://mongoosejs.com/)
  - Authentication: [Passport](http://passportjs.org/)
- - Test Frameworks: [Karma](http://karma-runner.github.io/0.13/index.html) & [Jasmine](http://jasmine.github.io/)
+ - Unit Test Frameworks: [Karma](http://karma-runner.github.io/0.13/index.html) & [Jasmine](http://jasmine.github.io/)
+ - E2E Test Framework: [Protractor](https://angular.github.io/protractor/)
 
 ## Infrastructure
 
