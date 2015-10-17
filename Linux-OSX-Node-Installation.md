@@ -29,4 +29,6 @@ ln -s ~/opt/node-v0.12.7-linux-x64/bin/npm ~/bin/npm
 # Testen
 node -v
 npm -v
+
+# Falls es immer noch nicht geht, dann log out und log in, dann wird alles neu geladen und es sollte passen
 ```
