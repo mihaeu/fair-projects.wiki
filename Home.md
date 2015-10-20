@@ -1,1 +1,1 @@
-Welcome to the mean-memory wiki!
+Welcome to the **Fair Projects** wiki!
