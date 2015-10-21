@@ -1,0 +1,1 @@
+* [Eric Douglas - MEAN Resources](https://github.com/ericdouglas/MEAN-Learning)
