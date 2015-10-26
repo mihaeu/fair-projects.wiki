@@ -9,7 +9,7 @@
 
  - Object Modeling: [Mongoose](http://mongoosejs.com/)
  - Authentication: [Passport](http://passportjs.org/)
- - Unit Test Frameworks: [Karma](http://karma-runner.github.io/0.13/index.html) & [Jasmine](http://jasmine.github.io/)
+ - Unit Test Frameworks: [Karma](http://karma-runner.github.io/0.13/index.html) & [Jasmine](http://jasmine.github.io/) or [Mocha](http://mochajs.org/)
  - E2E Test Framework: [Protractor](https://angular.github.io/protractor/)
 
 ## Infrastructure
@@ -26,6 +26,7 @@
 ## IDE
 
  - [WebStorm](https://www.jetbrains.com/webstorm/) (free for students, full integration and code completion for all JS frameworks, MongoDB admin, ...)
+ - [Netbeans](https://netbeans.org/) (free, like WebStorm)
  - [Sublime Text 3](http://www.sublimetext.com/3) (free, lightweight and fast)
 
 ## Coding Style
