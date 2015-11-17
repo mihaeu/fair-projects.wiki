@@ -43,6 +43,7 @@ Ziel dieser Arbeit ist es anhand einer Fallstudie die Vor- und Nachteile einer a
  - langsam bei grossen Datenmengen
  - Zugriff langsam? (ueber die REST Schnittstelle oder nicht?)
  - JSON/BSON basiert
+ - konzeptionelle Probleme beim Abbilden von Beziehungen
  - Wie haben wir es verwendet? Grobe Datenstruktur?
  - Mongoose und unser Einsatz davon
  - welche Probleme gab es dabei (active record, schlechte doku)
@@ -83,6 +84,13 @@ Ziel dieser Arbeit ist es anhand einer Fallstudie die Vor- und Nachteile einer a
  - wenig statische Analyse (teils Sprach-bedingt)
  - ID Sprachunterstützung lässt zu wünschen übrig
  - Debugging für Front- und Backend gut
+
+### Security: Das KO-Kriterium für den Produktiveinsatz
+
+ - 'Ruf' von JavaScript
+ - Was ist dran
+ - Angriffsvektoren
+ - Wie schützen / was haben wir dagegen unternommen?
 
 ## Fazit und Ausblick
 
