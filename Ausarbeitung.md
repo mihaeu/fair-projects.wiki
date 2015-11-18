@@ -92,6 +92,10 @@ Ziel dieser Arbeit ist es anhand einer Fallstudie die Vor- und Nachteile einer a
  - Angriffsvektoren
  - Wie schützen / was haben wir dagegen unternommen?
 
+## MEAN Frameworks
+
+Vorteile und Nachteile von mean.io und meanjs.org und anderen ...
+
 ## Fazit und Ausblick
 
  - MEAN eher nein, Teile davon schon
