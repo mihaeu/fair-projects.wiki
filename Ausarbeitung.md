@@ -102,31 +102,44 @@ Mean.io ist ein Framework, dass auf die Kombination der verbreiteten Technologie
 
 Durch einen Interessenskonflikt zwischen Amos Haviv und dem Unternehmen Linnovate entschied sich dieser ein neues Framework namens Mean.js aufzubauen und sich von Linnovate zu trennen. Dieses entstand im Februar 2014 aus einem fork von Mean.io. Da Mean.io Open Source ist war dieses Vorgehen rechtlich möglich. Das Ziel ist die Entwicklung eines produktiv einsetzbaren Frameworks. Obwohl alle Technologien von MEAN einzeln betrachtet produktiv einsetzbar sind, erweist sich die Kombination dieser als problematisch.
 
+Die Entwickler haben aus den Problemen von Mean.io, zum Beispiel dem nicht vorhandenen Versions Schema gelernt.
 Was wurde gegenüber Mean.io geändert?
-- Modularity
-- Legacy Support
-- Documentation
-- Community
-- Zukunftsziele
+
+Modularity
+- Support von MVC Modulen
+- Angular.js, Support vertikaler Module
+
+Legacy Support
+- Versions Schema eingeführt
+
+Community
+- Besserer Support für MEAN Entwickler
+- Twitter, Facebook, Google Gruppe, IRC-Channel (real-time support)
+
+Zukunftsziele
+- Mean Kern verbessern und Fehler beheben (Bug fixing)
+- Building companion modules to extend MEAN with different web application features
+- Building a Yeoman Generator
+- Admin panel for managing MEAN application
 
 ### meteor.js
 
-Seit 2011
-Für die Entwicklung von Web (Echtzeit) Anwendungen (client-server platform)
-Technologien: MongoDB, Node.js, Angular.js
-Open-Source / MIT-Lizenz
-Aktuelle Version 1.2.1
+Ein weiteres interessantes Framework ist Meteor.js. Die Initiale Veröffentlichung dieses Frameworks war 2012. Es ist für die Entwicklung von Echtzeit Web Anwendungen gedacht. Es handelt sich hierbei um eine client-server Plattform. Auch Meteor.js setzt ähnlich wie der MEAN Stack auf die Technologien MongoDB, Node.js und Angular.js. Es fällt unter Open-Source (MIT-Lizenz). Die Aktuelle Version ist die 1.2.1. Interessant zu erwähnen ist das bereits 2012 11.2 Millionen $ von Sponsoren zur Verfügung gestellt wurden.
 
 Vorteile
-- Schneller Einstieg
+- Schnell & einfach zu lernen / entwickeln
 - Gute Dokumentation
 - Bietet viel "out of the box"
 - Keine callback hell
-- Schneller & einfacher zu entwickeln
 
 Nachteile
 - frühes Entwicklungsstadium
 - Automatisiertes Testen
+
+Zukunftsaussichten
+Es soll nicht nur MongoDB unterstützt werden, sondern noch viele andere Datenbanken. Unter anderem auch SQL-Datenbanken.
+
+Wird von manchen als möglicher Nachfolger für den MEAN Stack angesehen.
 
 ## Fazit und Ausblick
 
