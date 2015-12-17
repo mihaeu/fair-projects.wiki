@@ -96,7 +96,18 @@ Ziel dieser Arbeit ist es anhand einer Fallstudie die Vor- und Nachteile einer a
 
 mean.io
 
+Mean.io ist ein Framework, dass auf die Kombination der verbreiteten Technologien MongoDB, Node.js, Angular.js und Express.js setzt. Es wurde von dem Freelancer Amos Haviv in Kooperation mit dem Unternehmen Linnovate als Open Source veröffentlicht. Weiterhin sollte Amos Haviv dieses für die Community pflegen. 
+
 mean.js
+
+Durch einen Interessenskonflikt zwischen Amos Haviv und dem Unternehmen Linnovate entschied sich dieser ein neues Framework namens Mean.js aufzubauen und sich von Linnovate zu trennen. Dieses entstand im Februar 2014 aus einem fork von Mean.io. Da Mean.io Open Source ist war dieses Vorgehen rechtlich möglich. Das Ziel ist die Entwicklung eines produktiv einsetzbaren Frameworks. Obwohl alle Technologien von MEAN einzeln betrachtet produktiv einsetzbar sind, erweist sich die Kombination dieser als problematisch.
+
+Was wurde gegenüber Mean.io geändert?
+- Modularity
+- Legacy Support
+- Documentation
+- Community
+- Zukunftsziele
 
 meteor.js
 
