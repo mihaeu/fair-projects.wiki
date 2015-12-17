@@ -137,6 +137,7 @@ Nachteile
 - Automatisiertes Testen
 
 Zukunftsaussichten
+
 Es soll nicht nur MongoDB unterstützt werden, sondern noch viele andere Datenbanken. Unter anderem auch SQL-Datenbanken.
 
 Wird von manchen als möglicher Nachfolger für den MEAN Stack angesehen.
