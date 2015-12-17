@@ -66,10 +66,34 @@ Ziel dieser Arbeit ist es anhand einer Fallstudie die Vor- und Nachteile einer a
 
 ### NodeJS
 
- - viele Versionen
+Die meisten werden bereits mit Node.js gearbeitet haben oder haben zumindest einmal davon gehört. Denn Node.js ist eine verbreitete serverseitige Plattform zum Betrieb von Netzwerkanwendungen, insbesondere zum Betrieb von Webservern. Node.js basiert auf einer JavaScript-Laufzeitumgebung, mit einer ressourcensparenden, ereignisgesteuerten Architektur. Node.js arbeitet Single-Threaded.
+
+Laut Google Trends ist das Interesse an Node.js bisher kontinuierlich gewachsen und diese Entwicklung wird sich höchstwahrscheinlich fortsetzen.
+
+Paketmanager (npm)
+ - Node Package Manager
+ - Über 185.000 Pakete (September 2015)
+
+Vorteile
+ - Performanz
+ - Ressourcensparende Architektur, ermöglicht eine große Anzahl von Netzwerkverbindungen gleichzeitig
+
+Nachteile
+ - viele Versionen, dadurch Kompatibilitätsprobleme
  - Pluginunterstützung daher gestreut
- - wenig support
- - single threaded, aber non-blocking
+ - wenig Support
+ - Asynchrone, nicht-blockierende Ein- und Ausgabe (aufwändige Vorgänge können die gesamte Anwendung blockieren)
+
+Wann sollte man Node.js einsetzen?
+
+Use Cases
+ - JSON-basierte REST-Dienste
+ - Streaming
+ - Web-Echtzeit
+ - Single-Page-Anwendungen
+
+Misuse Cases
+ - Rechenintensive Anwendungen
 
 ### Testbarkeit
 
@@ -94,11 +118,11 @@ Ziel dieser Arbeit ist es anhand einer Fallstudie die Vor- und Nachteile einer a
 
 ## MEAN Frameworks
 
-### mean.io
+### Mean.io
 
-Mean.io ist ein Framework, dass auf die Kombination der verbreiteten Technologien MongoDB, Node.js, Angular.js und Express.js setzt. Es wurde von dem Freelancer Amos Haviv in Kooperation mit dem Unternehmen Linnovate als Open Source veröffentlicht. Weiterhin sollte Amos Haviv dieses für die Community pflegen. 
+Mean.io ist ein Framework, dass auf die Kombination der verbreiteten Technologien MongoDB, Node.js, Angular.js und Express.js setzt. Es wurde von dem Freelancer Amos Haviv in Kooperation mit dem Unternehmen Linnovate als Open Source veröffentlicht. Weiterhin sollte Amos Haviv dieses für die Community pflegen. Es zeichnet sich dadurch aus, dass es eines der ersten Frameworks ist, die auf dem MEAN Stack basieren. Nicht zuletzt dadurch hat Mean.io eine beachtliche Community.
 
-### mean.js
+### Mean.js
 
 Durch einen Interessenskonflikt zwischen Amos Haviv und dem Unternehmen Linnovate entschied sich dieser ein neues Framework namens Mean.js aufzubauen und sich von Linnovate zu trennen. Dieses entstand im Februar 2014 aus einem fork von Mean.io. Da Mean.io Open Source ist war dieses Vorgehen rechtlich möglich. Das Ziel ist die Entwicklung eines produktiv einsetzbaren Frameworks. Obwohl alle Technologien von MEAN einzeln betrachtet produktiv einsetzbar sind, erweist sich die Kombination dieser als problematisch.
 
@@ -122,7 +146,7 @@ Zukunftsziele
 - Building a Yeoman Generator
 - Admin panel for managing MEAN application
 
-### meteor.js
+### Meteor.js
 
 Ein weiteres interessantes Framework ist Meteor.js. Die Initiale Veröffentlichung dieses Frameworks war 2012. Es ist für die Entwicklung von Echtzeit Web Anwendungen gedacht. Es handelt sich hierbei um eine client-server Plattform. Auch Meteor.js setzt ähnlich wie der MEAN Stack auf die Technologien MongoDB, Node.js und Angular.js. Es fällt unter Open-Source (MIT-Lizenz). Die Aktuelle Version ist die 1.2.1. Interessant zu erwähnen ist das bereits 2012 11.2 Millionen $ von Sponsoren zur Verfügung gestellt wurden.
 
