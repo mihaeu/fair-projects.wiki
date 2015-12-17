@@ -174,7 +174,7 @@ Zukunftsziele
 
 ### Meteor.js
 
-Ein weiteres interessantes Framework ist Meteor.js. Die Initiale Veröffentlichung dieses Frameworks war 2012. Es ist für die Entwicklung von Echtzeit Web Anwendungen gedacht. Es handelt sich hierbei um eine client-server Plattform. Auch Meteor.js setzt ähnlich wie der MEAN Stack auf die Technologien MongoDB, Node.js und Angular.js. Es fällt unter Open-Source (MIT-Lizenz). Die Aktuelle Version ist die 1.2.1. Interessant zu erwähnen ist das bereits 2012 11.2 Millionen $ von Sponsoren zur Verfügung gestellt wurden.
+Ein weiteres interessantes Open-Source Framework ist Meteor.js. Die Initiale Veröffentlichung dieses Frameworks war 2012. Es ist für die Entwicklung von Echtzeit Web Anwendungen gedacht. Es handelt sich hierbei um eine client-server Plattform. Meteor.js setzt auf die Technologien MongoDB, Node.js und Angular.js. Die Aktuelle Version ist die 1.2.1. Interessant zu erwähnen ist das bereits 2012 11.2 Millionen $ von Sponsoren zur Verfügung gestellt wurden.
 
 Vorteile
 - Schnell & einfach zu lernen / entwickeln
@@ -184,13 +184,13 @@ Vorteile
 
 Nachteile
 - frühes Entwicklungsstadium
-- Automatisiertes Testen
+- Automatisiertes Testen wird nicht unterstützt
 
 Zukunftsaussichten
 
 Es soll nicht nur MongoDB unterstützt werden, sondern noch viele andere Datenbanken. Unter anderem auch SQL-Datenbanken.
 
-Wird von manchen als möglicher Nachfolger für den MEAN Stack angesehen.
+Wird von manchen als möglicher Nachfolger für MEAN.io angesehen.
 
 ## Fazit und Ausblick
 
