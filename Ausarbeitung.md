@@ -28,7 +28,7 @@ Ziel dieser Arbeit ist es anhand einer Fallstudie die Vor- und Nachteile einer a
  - Performanz
  - rentabel (kostengünstig)
  - Code ist isomorph
- - einfacheres Server Layer
+ - einfacherer Server Layer
 
 ### Fallstudie: Fair Projects
 
@@ -53,10 +53,11 @@ Ziel dieser Arbeit ist es anhand einer Fallstudie die Vor- und Nachteile einer a
 
 ### ExpressJS
 
-Hierbei handelt es sich um ein minimalistisches Webframework für Node.js. Es dient der einfacheren Entwicklung moderner Webanwendungen.
+Hierbei handelt es sich um ein minimalistisches und flexibles Webframework für Node.js. Es dient der einfacheren Entwicklung moderner Webanwendungen.
 
 Vorteile
  - sehr viele Plugins
+ - modularer Aufbau
 
 Nachteile
  - erlaubt keine schoene Kapselung (Controller Problem also z.B. hat eine Methode keinen Zugriff auf this)
@@ -71,15 +72,14 @@ Vorteile
  - two-way data binding
  - extends HTML
  - dependency injection
- - module
+ - Module
  - MVC Komponenten
+ - Testbarkeit
 
 Nachteile
  - langsam bei complexen Apps
  - führt zu relativ großer Codebase
  - Einstieg leicht, aber steile Lernkurve
-
-
 
  - v1
  - viele Plugins, aber häufig ohne Maintainer
@@ -97,12 +97,18 @@ Dieser bietet Erweiterungspakete für Node.js an. Seit September 2015 sind berei
 Vorteile
  - Performanz
  - Ressourcensparende Architektur, ermöglicht eine große Anzahl von Netzwerkverbindungen gleichzeitig
+ - gleicher Code auf Server und Client Seite
+ - NPM (viele Pakete)
+ - große Community
+ - es ist möglich große Dateien zu streamen
 
 Nachteile
+ - nicht skalierbar
  - viele Versionen, dadurch Kompatibilitätsprobleme
  - Pluginunterstützung daher gestreut
  - wenig Support
- - Asynchrone, nicht-blockierende Ein- und Ausgabe (aufwändige Vorgänge können die gesamte Anwendung blockieren)
+ - Asynchron (rechenintensive Vorgänge können die gesamte Anwendung blockieren)
+ - Callback Hell
 
 Wann sollte man Node.js einsetzen?
 
@@ -189,8 +195,12 @@ Wird von manchen als möglicher Nachfolger für den MEAN Stack angesehen.
 ## Fazit und Ausblick
 
  - MEAN eher nein, Teile davon schon
+ - PostgreSQL besser als MongoDB? (2-4mal schneller?)
  - Typescript als Hoffnungsausblick durch besseren Compiler, Typsicherheit, Klassen und definierte Standards z.B. fuer Promises und require
  - Konservative Entscheidung oft besser
  - AngularJS einfacher Einstieg, aber Support und Plugin Probleme, bei erfahrenen Nutzern ist Backbone/Vanilla.js vielleicht geeigneter
  - Angular und MongoDB(?) skalieren nicht sonderlich gut
- - Angular support bei neuer Sprache fuer v1?
+ - Angular Support bei neuer Sprache fuer v1?
+ - Angular 2 nicht mit 1 kompatibel
+
+Die Meinungen über die Zukunftsfähigkeit vom MEAN Stack reichen von super bis ziemlich düster.
