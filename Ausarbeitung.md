@@ -26,6 +26,9 @@ Ziel dieser Arbeit ist es anhand einer Fallstudie die Vor- und Nachteile einer a
  - alles in einer Sprache
  - rapid development
  - Performanz
+ - rentabel (kostengünstig)
+ - Code ist isomorph
+ - einfacheres Server Layer
 
 ### Fallstudie: Fair Projects
 
@@ -62,10 +65,24 @@ Nachteile
 
 ### AngularJS
 
+Das Front-end Framework Angular.js wurde 2009 von Google entwickelt und dient der Entwicklung JavaScript-basierter Webanwendungen.
+
+Vorteile
+ - two-way data binding
+ - extends HTML
+ - dependency injection
+ - module
+ - MVC Komponenten
+
+Nachteile
+ - langsam bei complexen Apps
+ - führt zu relativ großer Codebase
+ - Einstieg leicht, aber steile Lernkurve
+
+
+
  - v1
  - viele Plugins, aber häufig ohne Maintainer
- - führt zu relativ großer Codebase
- - langsam bei complexen Apps
  - das neue jQuery?
 
 ### NodeJS
