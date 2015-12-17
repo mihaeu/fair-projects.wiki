@@ -50,11 +50,15 @@ Ziel dieser Arbeit ist es anhand einer Fallstudie die Vor- und Nachteile einer a
 
 ### ExpressJS
 
- - minimalistisches Webframework
- - erlaubt keine schoene Kapselung (Controller Problem also z.B. methode kein Zugriff auf this)
- - DI nur ueber Umweg ueber Middleware moeglich
- - quick and dirty
+Hierbei handelt es sich um ein minimalistisches Webframework für Node.js. Es dient der einfacheren Entwicklung moderner Webanwendungen.
+
+Vorteile
  - sehr viele Plugins
+
+Nachteile
+ - erlaubt keine schoene Kapselung (Controller Problem also z.B. hat eine Methode keinen Zugriff auf this)
+ - DI (Dependency Injection) nur ueber Umweg ueber Middleware moeglich
+ - quick and dirty
 
 ### AngularJS
 
@@ -70,9 +74,8 @@ Die meisten werden bereits mit Node.js gearbeitet haben oder haben zumindest ein
 
 Laut Google Trends ist das Interesse an Node.js bisher kontinuierlich gewachsen und diese Entwicklung wird sich höchstwahrscheinlich fortsetzen.
 
-Paketmanager (npm)
- - Node Package Manager
- - Über 185.000 Pakete (September 2015)
+Node Package Manager (npm)
+Dieser bietet Erweiterungspakete für Node.js an. Seit September 2015 sind bereits über 185.000 Pakete verfügbar. Bei der großen Anzahl an Paketen ist jedoch zu beachten, dass es Überschneidungen in den Erweiterungen gibt und diese auch nicht unbedingt sehr umfangreich sind.
 
 Vorteile
  - Performanz
