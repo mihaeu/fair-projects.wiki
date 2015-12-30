@@ -30,7 +30,7 @@ Ziel dieser Arbeit ist es anhand einer Fallstudie die Vor- und Nachteile einer a
  - Code ist isomorph
  - einfacherer Server Layer
 
-### Fallstudie: Fair Projects (Michi++)
+### Fallstudie: Fair Projects (Michi++, Markus++)
 
  - Mockups
  - Architektur
@@ -64,7 +64,7 @@ Nachteile
  - DI (Dependency Injection) nur ueber Umweg ueber Middleware moeglich
  - quick and dirty
 
-### AngularJS
+### AngularJS (Markus++)
 
 Das Front-end Framework Angular.js wurde 2009 von Google entwickelt und dient der Entwicklung JavaScript-basierter Webanwendungen.
 
@@ -127,7 +127,7 @@ Misuse Cases
  - häufig nicht dokumentiert
  - scheint in der Community nicht sehr verbreitet zu sein
 
-### Build Management, Qualitätssicherung, Entwicklungsumgebung, Debugging, ... (Michi++)
+### Build Management, Qualitätssicherung, Entwicklungsumgebung, Debugging, ... (Michi++, Markus)
 
  - viele Tools (Grunt, Gulp, Jake, Broccoli, ...)
  - viele Plugins die sehr viel Arbeit abnehmen, aber leider auch oft nicht lange unterstuetzt werden
