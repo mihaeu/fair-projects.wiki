@@ -4,7 +4,7 @@ Fabian Gerbig, Marinus Noichl, Markus Rodler, Michael Häuslmann
 
 Software Architektur - Wintersemester 2015/16
 
-## Einführung
+## Einführung (Michi)
 
 Im Bereich der Webentwicklung wurde zur Entwicklung der Backends in den letzten zehn Jahren u.a. die Programmiersprachen Java, C++, PHP, Ruby und Python verwendet. Auf Grund der Unterstützung der meisten Browser war (von Applets und anderen für bestimmte Browser entwickelte Technologien) JavaScript nur im Frontend im Einsatz. 2009 wurde eine JavaScript Runtime (NodeJS) veröffentlicht. Diese ermöglicht die Ausführung von JavaScript Code außerhalb des Browsers. Seitdem kann JavaScript sowohl im Front- als auch im Backend verwendet werden.
 
@@ -30,7 +30,7 @@ Ziel dieser Arbeit ist es anhand einer Fallstudie die Vor- und Nachteile einer a
  - Code ist isomorph
  - einfacherer Server Layer
 
-### Fallstudie: Fair Projects
+### Fallstudie: Fair Projects (Michi++)
 
  - Mockups
  - Architektur
@@ -121,13 +121,13 @@ Use Cases
 Misuse Cases
  - Rechenintensive Anwendungen
 
-### Testbarkeit
+### Testbarkeit (Michi++)
 
  - möglich, aber im Vergleich zu anderen Sprachen erschwert
  - häufig nicht dokumentiert
  - scheint in der Community nicht sehr verbreitet zu sein
 
-### Build Management, Qualitätssicherung, Entwicklungsumgebung, Debugging, ...
+### Build Management, Qualitätssicherung, Entwicklungsumgebung, Debugging, ... (Michi++)
 
  - viele Tools (Grunt, Gulp, Jake, Broccoli, ...)
  - viele Plugins die sehr viel Arbeit abnehmen, aber leider auch oft nicht lange unterstuetzt werden
