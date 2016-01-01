@@ -85,7 +85,7 @@ Nachteile
  - viele Plugins, aber häufig ohne Maintainer
  - das neue jQuery?
 
-### NodeJS
+### NodeJS (Fabian++)
 
 Die meisten werden bereits mit Node.js gearbeitet haben oder haben zumindest einmal davon gehört. Denn Node.js ist eine verbreitete serverseitige Plattform zum Betrieb von Netzwerkanwendungen, insbesondere zum Betrieb von Webservern. Node.js basiert auf einer JavaScript-Laufzeitumgebung, mit einer ressourcensparenden, ereignisgesteuerten Architektur. Node.js arbeitet Single-Threaded.
 
@@ -142,7 +142,7 @@ Misuse Cases
  - Angriffsvektoren
  - Wie schützen / was haben wir dagegen unternommen?
 
-## MEAN Frameworks
+## MEAN Frameworks (Fabian)
 
 ### Mean.io
 
