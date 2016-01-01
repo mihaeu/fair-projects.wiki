@@ -99,13 +99,12 @@ Vorteile
  - Ressourcensparende Architektur, ermöglicht eine große Anzahl von Netzwerkverbindungen gleichzeitig
  - gleicher Code auf Server und Client Seite
  - NPM (viele Pakete)
- - große Community
+ - große Community / Verbreitung
  - es ist möglich große Dateien zu streamen
 
 Nachteile
- - nicht skalierbar
  - viele Versionen, dadurch Kompatibilitätsprobleme
- - Pluginunterstützung daher gestreut
+ - Pluginunterstützung gestreut
  - wenig Support
  - Asynchron (rechenintensive Vorgänge können die gesamte Anwendung blockieren)
  - Callback Hell
