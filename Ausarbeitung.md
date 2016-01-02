@@ -39,7 +39,7 @@ Ziel dieser Arbeit ist es anhand einer Fallstudie die Vor- und Nachteile einer a
 
 ## Technologien im Detail
 
-### MongoDB
+### MongoDB (Fabian++)
 
  - dokumentbasierte DB
  - schnell umzusetzen für seeehr einfache Use Cases
