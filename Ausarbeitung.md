@@ -51,7 +51,7 @@ Ziel dieser Arbeit ist es anhand einer Fallstudie die Vor- und Nachteile einer a
  - Mongoose und unser Einsatz davon
  - welche Probleme gab es dabei (active record, schlechte doku)
 
-### ExpressJS
+### ExpressJS (Marinus)
 
 Hierbei handelt es sich um ein minimalistisches und flexibles Webframework für Node.js. Es dient der einfacheren Entwicklung moderner Webanwendungen.
 
@@ -134,7 +134,7 @@ Misuse Cases
  - ID Sprachunterstützung lässt zu wünschen übrig
  - Debugging für Front- und Backend gut
 
-### Security: Das KO-Kriterium für den Produktiveinsatz
+### Security: Das KO-Kriterium für den Produktiveinsatz (Marinus)
 
  - 'Ruf' von JavaScript
  - Was ist dran
