@@ -1,3 +1,8 @@
+---
+**Bitte einheitliche Begriffe verwenden und am besten immer die offizielle Schreibweise verwenden (z.B. MEAN.IO). Auch Wörter wie App, Applikation, Application oder Anwendung sollten nicht gleichzeitig verwendet werden.**
+---
+**Wir schreiben keine extrem wissenschaftliche Arbeit, aber trotzdem sollten Aussagen belegt werden. Installation von Meteor ist z.B. nur einfach, wenn man es selbst in ein paar Minuten hinbekommen hat. Aussagen von den Herstellern über eigene Features sind keine ordentliche Quelle.**
+---
 # Fair Projects - Analyse eines MEAN Stacks
 
 Fabian Gerbig, Marinus Noichl, Markus Rodler, Michael Häuslmann
@@ -51,15 +56,42 @@ Ziel dieser Arbeit ist es anhand einer Fallstudie die Vor- und Nachteile einer a
  - Mongoose und unser Einsatz davon
  - welche Probleme gab es dabei (active record, schlechte doku)
 
-### ExpressJS (Marinus)
+### ExpressJS (Michi)
 
-Hierbei handelt es sich um ein minimalistisches und flexibles Webframework für Node.js. Es dient der einfacheren Entwicklung moderner Webanwendungen.
+Express ist der de-facto Standard für NodeJS Webframeworks. Die meisten Anwendungen die Javascript auf Front- und Backend Seite verwenden benutzen Express (mit Ausnahme von [Meteor](#meteorjs)).
 
-Vorteile
+Verglichen mit Webframeworks die sich in anderen Sprachen etabliert haben wie z.B.
+
+ - Ruby on Rails in Ruby
+ - Spring in Java
+ - Symfony in PHP
+ - Django in Python
+
+ist Express leichtgewichtig und liefert wenig Funktionalität. Eine Ursache hierfür ist vermutlich, dass es für Express bisher wenig professionelle Unterstützung gibt. Erweiterte Funktionalität muss daher über 3rd-Party Erweiterungen hinzugefügt werden. Die Wartung dieser Erweiterungen wird dabei nicht kontrolliert oder von den Entwicklern von Express beeinflusst.
+
+
+#### Installation und Versionierung
+
+Die Installation von Express erfolgt über npm (den Node Package Manager) und macht wenig Probleme. Voraussetzung ist jedoch, dass die installierte Version von Node, zu der gewünschten Express Version passt.
+
+Im Umlauf befinden sich die Versionen 2, 3, 4 und 5, wobei 2 und 3 als deprecated markiert wurden und sich 5 noch in aktiver Entwicklung befindet. Problematisch hierbei ist wieder, dass sämtliche Erweiterungen für Express zu den entsprechenden Versionen passen müssen.
+
+Entscheidet man sich für vordefinierte MEAN Stacks wie z.B. MEAN.IO oder MEAN.JS, dann  lassen sich einzelne Komponenten nur austauschen, falls der Ersatz die entsprechenden Versionen von Express und Node unterstützt. Auf Grund der häufig sehr hohen Anzahl an Erweiterungen ist dies oft problematisch.
+
+
+#### Kernfunktionalität
+
+Die Kernfunktionalität von Express ist wie bereits erwähnt wurde sehr beschränkt. Im Prinzip übernimmt Express lediglich das Routing der Requests auf, vom Entwickler definierte, Callbacks. 
+
+Erweiterte Funktionalität wird über Middlewares ermöglicht. Diese kann das Request und Response Objekt bearbeiten und weiter- bzw. umleiten oder terminieren (z.B. falls keine Zugriffsrechte bestehen).
+
+> Hierbei handelt es sich um ein minimalistisches und flexibles Webframework für Node.js. Es dient der einfacheren Entwicklung moderner Webanwendungen.
+
+> Vorteile
  - sehr viele Plugins
  - modularer Aufbau
 
-Nachteile
+> Nachteile
  - erlaubt keine schoene Kapselung (Controller Problem also z.B. hat eine Methode keinen Zugriff auf this)
  - DI (Dependency Injection) nur ueber Umweg ueber Middleware moeglich
  - quick and dirty
