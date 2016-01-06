@@ -1,10 +1,10 @@
----
-**Bitte einheitliche Begriffe verwenden und am besten immer die offizielle Schreibweise verwenden (z.B. MEAN.IO). Auch Wörter wie App, Applikation, Application oder Anwendung sollten nicht gleichzeitig verwendet werden.**
----
-**Wir schreiben keine extrem wissenschaftliche Arbeit, aber trotzdem sollten Aussagen belegt werden. Installation von Meteor ist z.B. nur einfach, wenn man es selbst in ein paar Minuten hinbekommen hat. Aussagen von den Herstellern über eigene Features sind keine ordentliche Quelle.**
----
 # Fair Projects - Analyse eines MEAN Stacks
 
+---
+*Bitte einheitliche Begriffe verwenden und am besten immer die offizielle Schreibweise verwenden (z.B. MEAN.IO). Auch Wörter wie App, Applikation, Application oder Anwendung sollten nicht gleichzeitig verwendet werden.*
+---
+*Wir schreiben keine extrem wissenschaftliche Arbeit, aber trotzdem sollten Aussagen belegt werden. Installation von Meteor ist z.B. nur einfach, wenn man es selbst in ein paar Minuten hinbekommen hat. Aussagen von den Herstellern über eigene Features sind keine ordentliche Quelle.*
+---
 Fabian Gerbig, Marinus Noichl, Markus Rodler, Michael Häuslmann
 
 Software Architektur - Wintersemester 2015/16
@@ -35,14 +35,13 @@ Ziel dieser Arbeit ist es anhand einer Fallstudie die Vor- und Nachteile einer a
  - Code ist isomorph
  - einfacherer Server Layer
 
-### Fallstudie: Fair Projects (Michi++, Markus++)
+## Fallstudie: Fair Projects
 
+### Einleitung, Idee, Motivation, bla (Michi++, Markus++)
  - Mockups
  - Architektur
  - Erklärung der Funktionen
  - etc.
-
-## Technologien im Detail
 
 ### MongoDB (Fabian++)
 
@@ -56,7 +55,7 @@ Ziel dieser Arbeit ist es anhand einer Fallstudie die Vor- und Nachteile einer a
  - Mongoose und unser Einsatz davon
  - welche Probleme gab es dabei (active record, schlechte doku)
 
-### ExpressJS (Michi)
+### Express (Michi)
 
 **Grobschrift, da muss noch viel geändert und zitiert werden.**
 
@@ -119,7 +118,7 @@ Nachteile
  - viele Plugins, aber häufig ohne Maintainer
  - das neue jQuery?
 
-### NodeJS (Fabian++)
+### NodeJS (Marinus++)
 
 Die meisten werden bereits mit Node.js gearbeitet haben oder haben zumindest einmal davon gehört. Denn Node.js ist eine verbreitete serverseitige Plattform zum Betrieb von Netzwerkanwendungen, insbesondere zum Betrieb von Webservern. Node.js basiert auf einer JavaScript-Laufzeitumgebung, mit einer ressourcensparenden, ereignisgesteuerten Architektur. Node.js arbeitet Single-Threaded.
 
