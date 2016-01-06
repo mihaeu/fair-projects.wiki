@@ -58,6 +58,8 @@ Ziel dieser Arbeit ist es anhand einer Fallstudie die Vor- und Nachteile einer a
 
 ### ExpressJS (Michi)
 
+**Grobschrift, da muss noch viel geändert und zitiert werden.**
+
 Express ist der de-facto Standard für NodeJS Webframeworks. Die meisten Anwendungen die Javascript auf Front- und Backend Seite verwenden benutzen Express (mit Ausnahme von [Meteor](#meteorjs)).
 
 Verglichen mit Webframeworks die sich in anderen Sprachen etabliert haben wie z.B.
