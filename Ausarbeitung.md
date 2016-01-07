@@ -15,7 +15,7 @@ Im Bereich der Webentwicklung wurde zur Entwicklung der Backends in den letzten 
 
 Ziel dieser Arbeit ist es anhand einer Fallstudie die Vor- und Nachteile einer ausschließlich in JavaScript entwickelten Anwendung zu zeigen. Die Fallstudie verwendet dabei den sog. MEAN Stack (**M**ongoDB, **E**xpress, **A**ngular, **N**odeJS), bei dem sämtliche Technologien mit JavaScript verbunden sind.
 
-### Definition
+### Definition (Fabi)
 
 *was ist MEAN*
 
@@ -30,14 +30,12 @@ Ziel dieser Arbeit ist es anhand einer Fallstudie die Vor- und Nachteile einer a
 
  - alles in einer Sprache
  - rapid development
- - Performanz
- - rentabel (kostengünstig)
+ - (Performanz)
  - Code ist isomorph
- - einfacherer Server Layer
 
 ## Fallstudie: Fair Projects
 
-### Einleitung, Idee, Motivation, bla (Michi++, Markus++)
+### Einleitung, Idee, Motivation, bla (Markus++)
  - Mockups
  - Architektur
  - Erklärung der Funktionen
@@ -159,7 +157,7 @@ Misuse Cases
  - häufig nicht dokumentiert
  - scheint in der Community nicht sehr verbreitet zu sein
 
-### Build Management, Qualitätssicherung, Entwicklungsumgebung, Debugging, ... (Michi++, Markus)
+### Build Management, Qualitätssicherung, Entwicklungsumgebung, Debugging, ... (Michi++)
 
  - viele Tools (Grunt, Gulp, Jake, Broccoli, ...)
  - viele Plugins die sehr viel Arbeit abnehmen, aber leider auch oft nicht lange unterstuetzt werden
@@ -224,15 +222,19 @@ Es soll nicht nur MongoDB unterstützt werden, sondern noch viele andere Datenba
 
 Wird von manchen als möglicher Nachfolger für MEAN.io angesehen.
 
-## Fazit und Ausblick
+### Ausblick (Michi)
+
+ - Angular Support bei neuer Sprache fuer v1?
+ - Angular 2 nicht mit 1 kompatibel
+ - Typescript als Hoffnungsausblick durch besseren Compiler, Typsicherheit, Klassen und definierte Standards z.B. fuer Promises und require
+
+## Fazit (Marinus)
 
  - MEAN eher nein, Teile davon schon
  - PostgreSQL besser als MongoDB? (2-4mal schneller?)
- - Typescript als Hoffnungsausblick durch besseren Compiler, Typsicherheit, Klassen und definierte Standards z.B. fuer Promises und require
  - Konservative Entscheidung oft besser
  - AngularJS einfacher Einstieg, aber Support und Plugin Probleme, bei erfahrenen Nutzern ist Backbone/Vanilla.js vielleicht geeigneter
  - Angular und MongoDB(?) skalieren nicht sonderlich gut
- - Angular Support bei neuer Sprache fuer v1?
- - Angular 2 nicht mit 1 kompatibel
+
 
 Die Meinungen über die Zukunftsfähigkeit vom MEAN Stack reichen von super bis ziemlich düster.
