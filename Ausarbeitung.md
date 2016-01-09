@@ -17,7 +17,7 @@ Software Architektur - Wintersemester 2015/16
 
 ## Einführung (Michi)
 
-Im Bereich der Webentwicklung wurde zur Entwicklung der Backends in den letzten zehn Jahren u.a. die Programmiersprachen Java, C++, PHP, Ruby und Python verwendet. Auf Grund der Unterstützung der meisten Browser war (von Applets und anderen für bestimmte Browser entwickelte Technologien) JavaScript nur im Frontend im Einsatz. 2009 wurde eine JavaScript Runtime (NodeJS) veröffentlicht. Diese ermöglicht die Ausführung von JavaScript Code außerhalb des Browsers. Seitdem kann JavaScript sowohl im Front- als auch im Backend verwendet werden.
+Im Bereich der Webentwicklung wurde zur Entwicklung der Backends in den letzten zehn Jahren u.a. die Programmiersprachen Java, C, PHP, Ruby und Python verwendet. Auf Grund der Unterstützung der meisten Browser war (von Applets und anderen für bestimmte Browser entwickelte Technologien) JavaScript nur im Frontend im Einsatz. 2009 wurde eine JavaScript Runtime (NodeJS) veröffentlicht. Diese ermöglicht die Ausführung von JavaScript Code außerhalb des Browsers. Seitdem kann JavaScript sowohl im Front- als auch im Backend verwendet werden.
 
 Ziel dieser Arbeit ist es anhand einer Fallstudie die Vor- und Nachteile einer ausschließlich in JavaScript entwickelten Anwendung zu zeigen. Die Fallstudie verwendet dabei den sog. MEAN Stack (**M**ongoDB, **E**xpress, **A**ngular, **N**odeJS), bei dem sämtliche Technologien mit JavaScript verbunden sind.
 
@@ -41,13 +41,13 @@ Ziel dieser Arbeit ist es anhand einer Fallstudie die Vor- und Nachteile einer a
 
 ## Fallstudie: Fair Projects
 
-### Einleitung, Idee, Motivation, bla (Markus++)
+### Einleitung, Idee, Motivation, bla (Markus)
  - Mockups
  - Architektur
  - Erklärung der Funktionen
  - etc.
 
-### MongoDB (Fabian++)
+### MongoDB (Fabian)
 
  - dokumentbasierte DB
  - schnell umzusetzen für seeehr einfache Use Cases
@@ -179,7 +179,7 @@ Die aktuelle Implementierung legt Benutzer in der MongoDB Datenbank ab, verifizi
  - DI (Dependency Injection) nur ueber Umweg ueber Middleware moeglich
  - quick and dirty
 
-### AngularJS (Markus++)
+### AngularJS (Markus)
 
 Das Front-end Framework Angular.js wurde 2009 von Google entwickelt und dient der Entwicklung JavaScript-basierter Webanwendungen.
 
@@ -200,7 +200,7 @@ Nachteile
  - viele Plugins, aber häufig ohne Maintainer
  - das neue jQuery?
 
-### NodeJS (Marinus++)
+### NodeJS (Marinus)
 
 Die meisten werden bereits mit Node.js gearbeitet haben oder haben zumindest einmal davon gehört. Denn Node.js ist eine verbreitete serverseitige Plattform zum Betrieb von Netzwerkanwendungen, insbesondere zum Betrieb von Webservern. Node.js basiert auf einer JavaScript-Laufzeitumgebung, mit einer ressourcensparenden, ereignisgesteuerten Architektur. Node.js arbeitet Single-Threaded.
 
@@ -235,19 +235,48 @@ Use Cases
 Misuse Cases
  - Rechenintensive Anwendungen
 
-### Testbarkeit (Michi++)
+### Testbarkeit (Michi)
 
  - möglich, aber im Vergleich zu anderen Sprachen erschwert
  - häufig nicht dokumentiert
  - scheint in der Community nicht sehr verbreitet zu sein
 
-### Build Management, Qualitätssicherung, Entwicklungsumgebung, Debugging, ... (Michi++)
+### Werkzeuge (Michi)
 
- - viele Tools (Grunt, Gulp, Jake, Broccoli, ...)
+#### Build Management
+
+ - Grunt, gulp, broccoli
+ - viele Plugins, die Teils unersetzlich sind
+ - Plugins haeuftig out of date
+ - zu viele Alternativen
+ - wenig Backendunterstützung (nicht nötig?)
  - viele Plugins die sehr viel Arbeit abnehmen, aber leider auch oft nicht lange unterstuetzt werden
+
+#### Qualitätssicherung
+
+ - sehr wenig vorhanden
+ - Memory Leaks 
  - wenig statische Analyse (teils Sprach-bedingt)
+ - checkstyle
+ - pmd ähnliche tools
+ - dependency graphen o.ä. nicht möglich auf Grund von JS
+
+#### Entwicklungsumgebung
+
  - ID Sprachunterstützung lässt zu wünschen übrig
+
+#### Debugging und Profiling
+
  - Debugging für Front- und Backend gut
+ - Profiling auch
+
+### Auslieferung
+
+ - ähnlich wie in vielen anderen Sprachen
+ - weniger Unterstützung durch Hosts
+ - Sicherheit
+ - Docker
+ - Ablauf für unser Beispiel
 
 ### Security: Das KO-Kriterium für den Produktiveinsatz (Marinus)
 
@@ -319,6 +348,13 @@ Wird von manchen als möglicher Nachfolger für MEAN.io angesehen.
  - Konservative Entscheidung oft besser
  - AngularJS einfacher Einstieg, aber Support und Plugin Probleme, bei erfahrenen Nutzern ist Backbone/Vanilla.js vielleicht geeigneter
  - Angular und MongoDB(?) skalieren nicht sonderlich gut
+ - Die Meinungen über die Zukunftsfähigkeit vom MEAN Stack reichen von super bis ziemlich düster.
 
+## Anhang
 
-Die Meinungen über die Zukunftsfähigkeit vom MEAN Stack reichen von super bis ziemlich düster.
+### Danksagung?
+
+Angabe wer welchen Teil verfasst hat
+
+### Literaturverzeichnis
+
