@@ -116,18 +116,6 @@ module.exports = function() {
     // ...
   };
 
-  /**
-   * Deletes a project for given project and subject id.
-   * ({req.params.subjectId} and {req.params.subjectId})
-   *
-   * @param {http.IncomingMessage} req Express Request Object
-   * @param {http.OutgoingMessage} res Express Response Object
-   * @callback next Callback which calls the next matching route.
-   */
-  ProjectController.prototype.delete = function(req, res, next) {
-    // ...
-  };
-
   return new ProjectController();
 };
 ```
