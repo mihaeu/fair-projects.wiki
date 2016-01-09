@@ -194,40 +194,30 @@ Nachteile
  - viele Plugins, aber häufig ohne Maintainer
  - das neue jQuery?
 
-### NodeJS (Marinus)
+### Node.js (Marinus)
 
-Die meisten werden bereits mit Node.js gearbeitet haben oder haben zumindest einmal davon gehört. Denn Node.js ist eine verbreitete serverseitige Plattform zum Betrieb von Netzwerkanwendungen, insbesondere zum Betrieb von Webservern. Node.js basiert auf einer JavaScript-Laufzeitumgebung, mit einer ressourcensparenden, ereignisgesteuerten Architektur. Node.js arbeitet Single-Threaded.
+#### Entstehung
+Ryan Dahl stellte 2009 Node.js als serverseitige Plattform für Netzwerkanwendungen vor. Anfangs nur für Linux Betriebssysteme geeignet, wurde in den folgenden Jahren auch die Kompatibilität zu Mac und Windows hergestellt. Stetig anwachsende Entwicklerzahlen (https://github.com/nodejs/node/graphs/contributors) sowie Suchanfragen (https://www.google.de/trends/explore#q=nodejs) lassen auf die wachsende Bedeutung schließen. Im Januar 2014 wurde Node.js von Thoughtworks Technologie Radar erstmals für den Unternehmenseinsatz geeignet eingestuft (https://www.thoughtworks.com/radar/platforms/node-js). 
 
-Laut Google Trends ist das Interesse an Node.js bisher kontinuierlich gewachsen und diese Entwicklung wird sich höchstwahrscheinlich fortsetzen.
+#### Konzepte
+Node.js ist quelloffen nach MIT lizenziert. Es ist somit möglich den Quellcode einzusehen, sowie aktiv an der Entwicklung von Node.js mitzuwirken. Als Basis wird Googles Java-Script-Implementierung V8 verwendet. V8 wurde ursprünglich für den Internet-Browser Chrome entwickelt und stellt eine Just-in-time-Kompilierung des JavaScript-Code in nativen Maschinen-Code zur Verfügung. Erst diese Technologie ermöglicht den performanten serverseitigen Einsatz von JavaScript. 
+Zentrales Konzept ist die asynchrone, nicht blockierende Verarbeitung von Ein- und Ausgabe mittels des "Event-Loop" Konzepts. Im Gegensatz zum weiterverbreiteten Ansatz für jede Verbindung einen eigenen Thread zu erstellen, werden dabei alle Verbindungen über einen einzigen Thread verwaltet. Um dennoch mehrere Verbindungen (nahezu) gleichzeitig abarbeiten zu können, muss die Abarbeitung einzelner Anfragen asynchron beziehungsweise nicht blockierend erfolgen. Teure Operationen, wie beispielsweise I/O Zugriffe, werden (bei sinnvoller Umsetzung) dabei nicht wartend ausgeführt. Ist eine Operation abgeschlossen wird ein Signal abgegeben und die Event-Loop führt im nächst möglichen Schritt die Ergebnis Abarbeitung durch (Callback).
+Node.js ist modularisiert aufgebaut. Neben der Möglichkeit Erweiterungen durch eigene Module, beziehungsweise Module von Dritten hinzuzufügen, ist auch der komplette Kern von Node.js in Module gegliedert. Einige dieser Module werden aus Performanz Gründen in binär-Code für die jeweiligen Plattformen zur Verfügung gestellt. Seit 2011 steht mit "npm" ein Tool zur Verwaltung der Pakete bereit. Mit npm können Pakete installiert sowie verteilt werden, wobei auch Abhängigkeiten aufgelöst werden.
 
-Node Package Manager (npm)
-Dieser bietet Erweiterungspakete für Node.js an. Seit September 2015 sind bereits über 185.000 Pakete verfügbar. Bei der großen Anzahl an Paketen ist jedoch zu beachten, dass es Überschneidungen in den Erweiterungen gibt und diese auch nicht unbedingt sehr umfangreich sind.
+Basierend auf diesen Erkenntnissen werden im folgenden die Vor- und Nachteile der eingesetzten Konzepte vorgestellt.
 
-Vorteile
- - Performanz
- - Ressourcensparende Architektur, ermöglicht eine große Anzahl von Netzwerkverbindungen gleichzeitig
- - gleicher Code auf Server und Client Seite
- - NPM (viele Pakete)
- - große Community / Verbreitung
- - es ist möglich große Dateien zu streamen
+#### Stärken
+Als stärkstes Verkaufsargument ist bei Node.js eindeutig der Ressourcen-schonende Umgang mit Webverbindungen hervorzuheben. Durch das Verwenden eines einzigen Threads entfällt der sonst notwendige Overhead der für jede Verbindung nötig wäre. Dadurch ist es Möglich eine hohen Anzahl von Verbindungen gleichzeitig zu halten. Anwendungen deren Hauptaufgabe die Ein- und Ausgabe von Daten ist, profitieren hiervon besonders.
+Noch intensiver schlägt sich dies beim Einsatz von Websockets nieder. Da bei Websockets die Verbindungen dauerhaft aufgebaut bleiben und nicht mit Absenden der Antwort freigegeben werden können, ergibt sich die Notwendigkeit viele Verbindungen gleichzeitig halten zu können.
+Heutzutage setzten viele Anwendungen auf eine REST-basierte Schnittstelle die Daten im JSON-Format verarbeitet. Auch FairProjects ist nach diesem Prinzip aufgebaut. Node.js kann hier durch die sprachliche Unterstützung von JSON durch JavaScript profitieren. JSON Daten können dadurch einfach und effizient verarbeitet werden.
+Die große Community um JavaScript und Node.js ermöglicht es einerseits zu vielen Themen Diskussionen und Informationen zu finden anderseits aber auch auf viele bestehende Lösungen zurückzugreifen. Über den Paketmanager npm ist es Möglich eine Vielzahl von freien Erweiterungen zurückzugreifen (>220 000, Stand: Januar 2015).
 
-Nachteile
- - viele Versionen, dadurch Kompatibilitätsprobleme
- - Pluginunterstützung gestreut
- - wenig Support
- - Asynchron (rechenintensive Vorgänge können die gesamte Anwendung blockieren)
- - Callback Hell
+Gerade dies bringt jedoch auch Nachteile mit sich, worauf im Folgenden eingegangen wird.
 
-Wann sollte man Node.js einsetzen?
-
-Use Cases
- - JSON-basierte REST-Dienste
- - Streaming
- - Web-Echtzeit
- - Single-Page-Anwendungen
-
-Misuse Cases
- - Rechenintensive Anwendungen
+#### Schwächen
+Wie im vorherigen Absatz erwähnt, gibt es viele freie Erweiterungen, problematisch ist hierbei jedoch, dass die meisten dieser Erweiterungen nur über einen kurzen Zeitraum weiterentwickelt und gepflegt werden. Wenn Module dann noch Abhängigkeiten zu bestimmten Versionen von anderen Modulen haben, wird dies zum Problem. Dies verhindert oftmals die Möglichkeit Module auf deren neuesten Stand zu bringen da gleichzeitig verschiedene Versionen eines Moduls benötigt werden. Schlechte Wart- und Erweiterbarkeit sind dann die Folgen.
+Ähnlich verhält es sich mit Code-Beispielen sowie Anleitungen durch die Community. Es gibt hierzu zwar reichlich Informationen, jedoch nur sehr wenige behandeln Szenarien die über einfache Beispiele hinausgehen. 
+Aus technischer Sichtweise kann unter den Nachteilen die schlechte horizontale Skalierbarkeit aufgeführt werden. Durch den Single-Thread Ansatz kann nicht durch hinzunehmen weiterer Prozessoren skaliert werden.
 
 ### Testbarkeit (Michi)
 
