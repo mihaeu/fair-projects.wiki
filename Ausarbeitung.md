@@ -10,6 +10,8 @@ Damit es einheitlich bleibt (offen für Diskussion):
  - *veraltet*: deprecated?
  - *Javascript*: JavaScript, JS?
  - *Erweiterungen*: Plugins, Add-Ons, Extensions
+ - *Open-Source*: opensource, open source
+ - *Repository*: repo
 
 > Bitte einheitliche Begriffe verwenden und am besten immer die offizielle Schreibweise verwenden (z.B. MEAN.IO). Auch Wörter wie App, Applikation, Application oder Anwendung sollten nicht gleichzeitig verwendet werden.
 
@@ -257,18 +259,25 @@ Während der Vorbereitung auf dieses Projekt fanden wir keine Quellen oder Beisp
  - protractor
  - viele alternativen, da generisches Problem, aber dann ohne angular integration
  - sehr positiv
+ - supertest häufig für Express Anwendungen
 
 #### Testabdeckung
 
- - Istanbul
+Testabdeckung kann für alle oben genannten Testframeworks (sogar für E2E Tests die mit Protractor geschrieben wurden, dies ist jedoch nur bedingt sinnvoll und kann eine Abdeckung durch Unit Tests nicht ersetzen) via [Istanbul](https://gotwarlost.github.io/istanbul/) erfasst werden.
+
+Istanbul speichert die gesammelten Informationen als `.lcov` Datei (sowie in andere Formate wie z.B. Plaintext oder HTML), welche wiederum kombiniert werden können um eine Aussage über die Testabdeckung von Front- und Backend treffen zu können.
+
+Die Testabdeckung kann von allen üblichen Continuous Integration Servern wie Jenkins oder Travis analysiert werden. Darüber hinaus gibt es Webservices wie [Code Climate](https://codeclimate.com/github/mihaeu/fair-projects/coverage), welche sich auf Trendanalysen von Testabdeckung spezialisiert haben. Diesen Service verwendet auch Fair Projects.
 
 #### Testautomatisierung
 
- - travis bzw. generelles CI Problem: können Browser nicht effektiv emulieren (interner CI mit grafischer Oberfläche)
+Da es sich bei Travis um ein Open-Source Projekt handelt verwenden wir Travis CI als Continuous Integration Server.
 
-> - möglich, aber im Vergleich zu anderen Sprachen erschwert
- - häufig nicht dokumentiert
- - scheint in der Community nicht sehr verbreitet zu sein
+Dieser führt sowohl Front- als auch Backend Unit Tests bei Aktivität im Repository aus. Die Backend Unit Tests können dabei fehlerfrei ausgeführt werden, aber Frontend und E2E Tests sind stark abhängig von den unterschiedlichen Browsern.
+
+[PhantomJS](http://phantomjs.org/) kann verwendet werden ohne einen echten Browser zu starten. Frontend Unit Tests werden auf diese Weise von Travis gestartet, allerdings kann dies zu verfälschten Ergebnissen (v.a. false negatives, also fehlschlagende Tests die in echten Browsern funktionieren) führen. PhantomJS hat es uns allerdings nicht ermöglich unsere Protractor Tests auf dem CI Server ausführen zu lassen.
+
+Es ist möglich mit xvfb (X Virtual Framebuffer zur Emulation von Displays an Servern die kein Display haben) ein Display zu emulieren. Auch hier würde sich ein interner CI Server mit Display und echter Browserumgebung anbieten um korrekte Testergebnisse zu bekommen.
 
 ### Werkzeuge (Michi)
 
