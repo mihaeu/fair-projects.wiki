@@ -5,7 +5,6 @@
 ---
 *Wir schreiben keine extrem wissenschaftliche Arbeit, aber trotzdem sollten Aussagen belegt werden. Installation von Meteor ist z.B. nur einfach, wenn man es selbst in ein paar Minuten hinbekommen hat. Aussagen von den Herstellern über eigene Features sind keine ordentliche Quelle.*
 ---
-Fabian Gerbig, Marinus Noichl, Markus Rodler, Michael Häuslmann
 
 Software Architektur - Wintersemester 2015/16
 
@@ -24,7 +23,7 @@ Ziel dieser Arbeit ist es anhand einer Fallstudie die Vor- und Nachteile einer a
  - wer hat es gepraegt?
  - wer verwendet es? (das evtl. unter [Motivation](#motivation))
 
-### Motivation 
+### Motivation (Markus)
 
 *Warum ist MEAN relevant bzw. warum soll es relevant sein? muss ja nicht stimmen, aber das gilt es zu untersuchen.*
 
@@ -222,7 +221,7 @@ Es soll nicht nur MongoDB unterstützt werden, sondern noch viele andere Datenba
 
 Wird von manchen als möglicher Nachfolger für MEAN.io angesehen.
 
-### Ausblick (Michi)
+### Ausblick (Marinus)
 
  - Angular Support bei neuer Sprache fuer v1?
  - Angular 2 nicht mit 1 kompatibel
