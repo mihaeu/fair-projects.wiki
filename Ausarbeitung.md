@@ -8,6 +8,8 @@ Damit es einheitlich bleibt (offen für Diskussion):
  - *Benutzer*: User, Anwender
  - *3rd-Party*: ???
  - *veraltet*: deprecated?
+ - *Javascript*: JavaScript, JS?
+ - *Erweiterungen*: Plugins, Add-Ons, Extensions
 
 > Bitte einheitliche Begriffe verwenden und am besten immer die offizielle Schreibweise verwenden (z.B. MEAN.IO). Auch Wörter wie App, Applikation, Application oder Anwendung sollten nicht gleichzeitig verwendet werden.
 
@@ -16,6 +18,8 @@ Damit es einheitlich bleibt (offen für Diskussion):
 Software Architektur - Wintersemester 2015/16
 
 ## Einführung (Michi)
+
+*Diesen Teil werde ich ganz am Schluss nochmal neu schreiben, deswegen soweit erstmal ignorieren.*
 
 Im Bereich der Webentwicklung wurde zur Entwicklung der Backends in den letzten zehn Jahren u.a. die Programmiersprachen Java, C, PHP, Ruby und Python verwendet. Auf Grund der Unterstützung der meisten Browser war (von Applets und anderen für bestimmte Browser entwickelte Technologien) JavaScript nur im Frontend im Einsatz. 2009 wurde eine JavaScript Runtime (NodeJS) veröffentlicht. Diese ermöglicht die Ausführung von JavaScript Code außerhalb des Browsers. Seitdem kann JavaScript sowohl im Front- als auch im Backend verwendet werden.
 
@@ -225,7 +229,44 @@ Misuse Cases
 
 ### Testbarkeit (Michi)
 
- - möglich, aber im Vergleich zu anderen Sprachen erschwert
+Viele Javascript Projekte und darunter u.a. AngularJS werben damit leicht testbar zu sein [AngularJS Developer Guide - Unit Testing](https://docs.angularjs.org/guide/unit-testing).
+
+Um die Qualität einer Single-Page Anwendung zu sichern, gilt es folgende Ebenen zu testen:
+
+ - Frontend Unit Tests
+ - Server Unit Tests
+ - Integrations/E2E (End-to-End) Tests
+
+Wir möchten die Testbarkeit eines MEAN Stacks nicht nur mit den in Javascript üblichen Praktiken vergleichen, sondern sprachübergreifende Erwartungen an die Testbarkeit einer verteilten Anwendung stellen.
+
+Während der Vorbereitung auf dieses Projekt fanden wir keine Quellen oder Beispielimplementierungen, welche den gesamten Testprozess des MEAN Stacks beschreiben. Darüber hinaus haben viele häufig verwendete Erweiterungen keine oder nur unzureichende Testabdeckung.
+
+#### Frontend Unit Tests
+
+ - Jasmine vs Mocha
+ - Karmin als Browserdriver
+ - Mocking sehr aufwändig
+ - Dokumentation nicht ausführlich genug
+
+#### Backend Unit Tests
+
+ - Jasmine vs Mocha, viele Plugins
+
+#### E2E Tests
+
+ - protractor
+ - viele alternativen, da generisches Problem, aber dann ohne angular integration
+ - sehr positiv
+
+#### Testabdeckung
+
+ - Istanbul
+
+#### Testautomatisierung
+
+ - travis bzw. generelles CI Problem: können Browser nicht effektiv emulieren (interner CI mit grafischer Oberfläche)
+
+> - möglich, aber im Vergleich zu anderen Sprachen erschwert
  - häufig nicht dokumentiert
  - scheint in der Community nicht sehr verbreitet zu sein
 
@@ -258,7 +299,7 @@ Misuse Cases
  - Debugging für Front- und Backend gut
  - Profiling auch
 
-### Auslieferung
+### Auslieferung (Michi)
 
  - ähnlich wie in vielen anderen Sprachen
  - weniger Unterstützung durch Hosts
