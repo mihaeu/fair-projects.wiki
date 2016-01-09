@@ -1,10 +1,17 @@
 # Fair Projects - Analyse eines MEAN Stacks
 
----
-*Bitte einheitliche Begriffe verwenden und am besten immer die offizielle Schreibweise verwenden (z.B. MEAN.IO). Auch Wörter wie App, Applikation, Application oder Anwendung sollten nicht gleichzeitig verwendet werden.*
----
-*Wir schreiben keine extrem wissenschaftliche Arbeit, aber trotzdem sollten Aussagen belegt werden. Installation von Meteor ist z.B. nur einfach, wenn man es selbst in ein paar Minuten hinbekommen hat. Aussagen von den Herstellern über eigene Features sind keine ordentliche Quelle.*
----
+## Begriffsdefinitionen (für uns)
+
+Damit es einheitlich bleibt (offen für Diskussion):
+
+ - *Anwendung*: Applikation, Application, App
+ - *Benutzer*: User, Anwender
+ - *3rd-Party*: ???
+ - *veraltet*: deprecated?
+
+> Bitte einheitliche Begriffe verwenden und am besten immer die offizielle Schreibweise verwenden (z.B. MEAN.IO). Auch Wörter wie App, Applikation, Application oder Anwendung sollten nicht gleichzeitig verwendet werden.
+
+> Wir schreiben keine extrem wissenschaftliche Arbeit, aber trotzdem sollten Aussagen belegt werden. Installation von Meteor ist z.B. nur einfach, wenn man es selbst in ein paar Minuten hinbekommen hat. Aussagen von den Herstellern über eigene Features sind keine ordentliche Quelle.
 
 Software Architektur - Wintersemester 2015/16
 
@@ -79,9 +86,87 @@ Entscheidet man sich für vordefinierte MEAN Stacks wie z.B. MEAN.IO oder MEAN.J
 
 #### Kernfunktionalität
 
-Die Kernfunktionalität von Express ist wie bereits erwähnt wurde sehr beschränkt. Im Prinzip übernimmt Express lediglich das Routing der Requests auf, vom Entwickler definierte, Callbacks. 
+Die Kernfunktionalität von Express ist, wie bereits erwähnt wurde, sehr beschränkt. Im Prinzip übernimmt Express lediglich das Routing der Requests auf, vom Entwickler definierte, Callbacks. 
 
-Erweiterte Funktionalität wird über Middlewares ermöglicht. Diese kann das Request und Response Objekt bearbeiten und weiter- bzw. umleiten oder terminieren (z.B. falls keine Zugriffsrechte bestehen).
+Erweiterte Funktionalität wird über Middlewares ermöglicht. Middlewares können das Request und Response Objekt verändern und weiter- bzw. umleiten oder terminieren (z.B. falls keine Zugriffsrechte bestehen).
+
+#### Anwendung
+
+Da Javascript eine Prototyp-basierte Sprache ist, die zumindest vor dem ES6 Standard kein Klassenkonzept kennt und auf Grund der Art wie Express die Routes verarbeitet, ist es nicht möglich Controller als Klassen wie in einer typischen MVC (Model View Controller) Architektur umzusetzen.
+
+Aus Gründen der Übersichtlichkeit und um die Funktionalität zu kapseln und damit ggf. wiederverwendbar zu machen, haben wir die Controller in eine Controller ähnliche Struktur gebracht. Die jeweiligen Funktionen auf den Controllern entsprechen dabei statischen Funktionen anderer Programmiersprachen (wie bereits erwähnt ermöglich Express nicht Methoden auf instaziierten Controllern aufzurufen).
+
+```js
+/**
+ * Creates a ProjectController
+ * @returns {ProjectController}
+ */
+module.exports = function() {
+
+  'use strict';
+
+  /**
+   * Updates an given project and returns the updated object.
+   *
+   * @param {http.IncomingMessage} req Express Request Object
+   * @param {http.OutgoingMessage} res Express Response Object
+   * @callback next Callback which calls the next matching route.
+   */
+  ProjectController.prototype.update = function(req, res, next) {
+    // ...
+  };
+
+  /**
+   * Deletes a project for given project and subject id.
+   * ({req.params.subjectId} and {req.params.subjectId})
+   *
+   * @param {http.IncomingMessage} req Express Request Object
+   * @param {http.OutgoingMessage} res Express Response Object
+   * @callback next Callback which calls the next matching route.
+   */
+  ProjectController.prototype.delete = function(req, res, next) {
+    // ...
+  };
+
+  return new ProjectController();
+};
+```
+
+#### Dependency Injection
+
+Da die Funktionalität in Express üblicherweise (vgl. [Dokumentation](http://expressjs.com/en/starter/basic-routing.html)) via Callbacks realisiert wird, ist es nicht möglich Abhängigkeiten separat zu verwalten. Die Callbacks von Express kennen lediglich die Parameter `req`, `res` und `next`. Express unterstützt Dependency Injection nicht.
+
+Dies hat zur Folge, dass die Erstellung von Objekten vielfach dupliziert wird und außerdem schlecht testbar ist. Die Abhängigkeiten werden typischerweise im Callback instanziiert und können somit nicht durch Mockobjekte ausgetauscht werden.
+
+Es gibt 3rd-Party Erweiterungen wie z.B. [express-di](https://github.com/luin/express-di) oder [express-dinja](https://github.com/floatdrop/express-dinja), diese waren aber entweder nicht mit unserer Version von Express kompatibel oder konnten nicht mit unserem Controller-Konzept vereinbart werden.
+
+Eine eigene minimale Implementierung (die von den genannten Erweiterungen ähnlich implementiert wird) wurde via Middlewares realisiert. Ein Dependency Injection Container wird dabei an das Request Objekt `req` angehängt. Diese Lösung ist nicht optimal und verletzt u.a. das Single Responsibility Principle [vgl. The Principles of OOD von Uncle Bob](http://www.butunclebob.com/ArticleS.UncleBob.PrinciplesOfOod). Express verhindert jedoch eine andere Implementierungsweise.
+
+```js
+var dicMiddleware = function(req, res, next) {
+  req.dic = {
+    subjectRepository: require('../models/SubjectRepository'),
+  };
+  next();
+};
+subjectRouter.use('/', dicMiddleware);
+```
+
+Mit dieser Implementierung war es uns möglich die Controller zu testen, da lediglich Mockobjekte für `req` und `res` erzeugt werden müssen.
+
+#### Typische Probleme der Webentwicklung
+
+Express unterstützt die häufigst verwendeten Javascript Template Engines ([Jade](http://github.com/visionmedia/jade), [EJS](http://github.com/visionmedia/ejs), [Haml](http://github.com/visionmedia/haml.js)), liefert jedoch keine eigene Implementierung.
+
+Fair Projects nutzt Express als API und somit finden Templates in der aktuellen Implementierung keinerlei Verwendung. Ein technischer Durchstich hat sowohl mit Jade als auch EJS einwandfrei funktioniert.
+
+Authentifizierung und Authorisierung kommen in den meisten klassischen und modernen Single-Page Anwendungen vor. Express unterstützt weder Sessions (es gibt aber eine offizielle Erweiterung [express-session](https://github.com/expressjs/session)), noch Cookies und damit auch keine Authentifizierung. Die de-facto Erweiterung zur Authentifizierung ist [Passport](http://passportjs.org/).
+
+Fair Projects sollte ursprünglich ein externes Authentifizierungsverfahren von Github, Twitter oder Facebook verwenden. Die Erweiterungen hierzu von Passport (Passport ist ähnlich wie Express modular aufgebaut und unterstützt selbst fast keine Verfahren) waren entweder veraltet und durch neuere ersetzt oder haben sich so weiterentwickelt, dass die Dokumentation nicht mit der Implementierung übereinstimmte.
+
+Wir entschieden uns daher für das sog. `LocalStrategy` Verfahren also eine eigene Implementierung über z.B. eine Datenbank. Die Dokumentation von Passport war auch hier nicht immer hilfreich, da viele externe Plugins (z.B. für Cookies und Session) benötigt werden und die Dokumentation diese nicht ausreichend beschreibt.
+
+Die aktuelle Implementierung legt Benutzer in der MongoDB Datenbank ab, verifiziert diese bei (API) Login und speichert die Session via Node. Benutzer müssen über die API erstellt werden.
 
 > Hierbei handelt es sich um ein minimalistisches und flexibles Webframework für Node.js. Es dient der einfacheren Entwicklung moderner Webanwendungen.
 
