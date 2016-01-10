@@ -1,4 +1,4 @@
-# Fair Projects - Analyse eines MEAN Stacks
+	# Fair Projects - Analyse eines MEAN Stacks
 
 ## Begriffsdefinitionen (für uns)
 
@@ -12,6 +12,9 @@ Damit es einheitlich bleibt (offen für Diskussion):
  - *Erweiterungen*: Plugins, Add-Ons, Extensions
  - *Open-Source*: opensource, open source
  - *Repository*: repo
+ - *Website*: Webseite, Homepage, ???
+ - *Callbacks*: anonyme Funktionen, Closures (nicht das gleiche, weiss ich, aber gibt es in JS eh nicht), ???
+ - *Entwicklungsumgebung*: IDE, Webstorm, Netbeans, ...
 
 > Bitte einheitliche Begriffe verwenden und am besten immer die offizielle Schreibweise verwenden (z.B. MEAN.IO). Auch Wörter wie App, Applikation, Application oder Anwendung sollten nicht gleichzeitig verwendet werden.
 
@@ -50,6 +53,7 @@ Ziel dieser Arbeit ist es anhand einer Fallstudie die Vor- und Nachteile einer a
 ### Einleitung, Idee, Motivation, bla (Markus)
  - Mockups
  - Architektur
+ - REST API (bitte kurz definieren, damit ich mich darauf beziehen kann)
  - Erklärung der Funktionen
  - etc.
 
@@ -242,14 +246,33 @@ Während der Vorbereitung auf dieses Projekt fanden wir keine Quellen oder Beisp
 
 #### Backend Unit Tests
 
- - Jasmine vs Mocha, viele Plugins
+In der Dokumentation von Express wird der Testvorgang oder generell Testbarkeit nicht behandelt. Wie bereits im Kapitel zu Express genannt, ist es mit der eigentlichen Architektur von Express auch nur sehr schwer möglich Unit Tests zu schreiben, da Callbacks verwendet werden und keine Dependency Injection mitgeliefert wird.
+
+Durch die bereits beschriebenen Änderungen konnten wir zum einen unsere Datenbankschicht (Repositories) mit Mockobjekten austauschen und durch die Extraktion der Callbacks in eigene Funktionen war es möglich Controller zu testen.
+
+Auf der Suche nach empfohlenen Praktiken hat sich herausgestellt, dass im Backend selten ausreichend getestet wird. Die vermeintlich schnelle Entwicklung mit Javascript führt damit zu ungetestem Code, welcher vermutlich zu Wartungsproblemen führt.
+
+Wie auch bereits für die Frontend Unit Tests, benutzen wir Jasmine als Testframework. Es gibt andere bekannte Testframeworks wie z.B. [mocha](https://mochajs.org/), aber da Jasmine der Standard für AngularJS ist, macht es Sinn dieses auch für das Backend zu verwenden um keine weitere unnötige Abhängigkeit in das Projekt einzuführen.
+
+Im Vergleich zu den Frontend Tests ist es leichter die Tests zu automatisieren, da sie wie von anderen Sprachen gewohnt auf der Console ([jasmine-node](https://github.com/mhevery/jasmine-node)) oder in der Entwicklungsumgebung ausgeführt werden können.
+
+In Node werden sämtliche externe Aufrufe asynchron ausgeführt. Dies führt dazu, dass das schreiben von Tests im Vergleich zu z.B. Java relativ aufwändig ist, da die Tests trotz Mocking der externen Quellen (in unserem Fall z.B. das `SubjectRepository`) mit Asynchronität arbeiten müssen.
+
+Für Fair Projects benutzen wir das Promise Framework [bluebird](http://bluebirdjs.com/). TODO Promises lösen das Problem der verschachtelten Callbacks (die sog. Callback Hell) und sind zudem testbar, da man ein Promise erstellen kann, das bereits erfüllt wurde.
+
+Trotzdem ist es notwendig ein Promise Objekt für das Mockobjekt zu erstellen. Die Tests werden dann so geschrieben, dass die Testbedingung (assert) erst geprüft wird, wenn das Promise aus dem Mockobjekt erfüllt ist.
 
 #### E2E Tests
 
- - protractor
- - viele alternativen, da generisches Problem, aber dann ohne angular integration
- - sehr positiv
- - supertest häufig für Express Anwendungen
+Bei End-to-End (oder auch: Systemtests) wird das gesamte System mit allen Abhängigkeiten getestet. In anderen Sprachen wird dabei z.B. die Bedienung der Benutzeroberfläche via [Selenium](http://www.seleniumhq.org/) automatisiert.
+
+Für Anwendungen die AngularJS als Frontend Framework verwenden bietet sich [Protractor](http://www.protractortest.org/) an. Protractor wurde von Google entwickelt [Quelle](http://googletesting.blogspot.de/2014/11/protractor-angular-testing-made-easy.html) und als Open-Source Projekt frei zur Verfügung gestellt.
+
+Tests auf der Benutzeroberfläche haben häufig das Problem, dass die Tests sehr instabil gegenüber Veränderungen sind. Mit Protractor kann man sich auf AngularJS spezifische Attribute beziehen, welche sich nicht ändern, wenn die Darstellung verändert wird. Ebenso ermöglich Protractor die inneren Zustände abzufragen (also die Models in AngularJS) und nicht nur die grafische Darstellung des Ergebnisses (die sich vermutlich häufiger ändert).
+
+E2E Tests waren somit leichter zu entwickeln und stabiler gegenüber Änderungen, als E2E Tests wie man sie aus anderen Frameworks oder Sprachen kennt. Dies ist jedoch kein Argument für den MEAN Stack im gesamten, sondern jediglich für AngularJS als Frontend Framework.
+
+Für Fair Projects haben wir die API nicht explizit getestet, da dies auch über die E2E Tests abgedeckt wird. Manche Anwendungen verzichten auf Unit Tests (vermutlich auf Grund der im vorigen Kapitel beschriebenen Problematik) und testen die Endpunkte der Express API. [SuperTest](https://github.com/visionmedia/supertest) ist eine Erweiterung für Jasmine und erlaubt es für REST Anfragen die Antworten zu testen (z.B. hinsichtlich Status Code oder Body).
 
 #### Testabdeckung
 
@@ -377,6 +400,7 @@ Wird von manchen als möglicher Nachfolger für MEAN.io angesehen.
  - AngularJS einfacher Einstieg, aber Support und Plugin Probleme, bei erfahrenen Nutzern ist Backbone/Vanilla.js vielleicht geeigneter
  - Angular und MongoDB(?) skalieren nicht sonderlich gut
  - Die Meinungen über die Zukunftsfähigkeit vom MEAN Stack reichen von super bis ziemlich düster.
+ - a bad standard (bzgl. javascript im browsern) is better than no standard
 
 ## Anhang
 
