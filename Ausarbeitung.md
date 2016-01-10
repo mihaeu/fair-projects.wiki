@@ -271,7 +271,7 @@ function afterSecondThing() {
   doThirdThing();
 }
 ```
-So können die tiefen Versdchachtelungs-Ebenen verhindert werden. Jedoch wird bei komplexeren Szenarien mit mehreren Verzweigungen der Programmablauf nur scher erkennbar und unübersichtlich.
+So können die tiefen Versdchachtelungs-Ebenen verhindert werden. Jedoch wird bei komplexeren Szenarien mit mehreren Verzweigungen der Programmablauf nur schwer erkennbar und unübersichtlich.
 
 *Promises* 
 
