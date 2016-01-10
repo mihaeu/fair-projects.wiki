@@ -258,6 +258,7 @@ Dies wäre eine naive Implementierung bei der drei Funktionen hintereinander aus
 Welche Möglichkeiten gibt es diese tiefen Verschachtelungen zu umgehen? Im nachfolgenden werden zwei Ansätze vorgestellt um der "Callback-Hell" zu umgehen.
 
 *Sprechende Funktionen*
+
 Um den Code leserlich zu gestalten werden bei diesem Ansatz die Callback Funktionen nicht wie im obrigen Beispiel anonym definiert, sondern in einer Variable mit aussagekräftiger Bezeichnung zugewiesen. Für das bisherige Beispiel würde dies folgendermaßen umgesetzt werden:
 ```js
 doFirstThing(afterFirstThing);
@@ -273,15 +274,18 @@ function afterSecondThing() {
 So können die tiefen Versdchachtelungs-Ebenen verhindert werden. Jedoch wird bei komplexeren Szenarien mit mehreren Verzweigungen der Programmablauf nur scher erkennbar und unübersichtlich.
 
 *Promises* 
+
 Um hier ein lesbareres Konzept zu haben, werden Promises verwendet. Eine ausführliche Erklärung dieses Konzept würde an dieser Stelle zu weit gehen, jedoch wird im Folgenden kurz der Aufruf von Funktionen die ein solches "Promise-Objekt" zurückgeben erläutert.
 
 Durch aneinander gekettete Aufrufe von Funktionen (Chaining) können für verschiedene Ereignisse auszuführende Funktionen Registriert werden. So kann mit der Funktion `.then()` ähnlich eines Callbacks eine Funktion registriert werden, die nach erfolgreichem Beenden ausgeführt wird. Im Unterschied dazu kann jedoch die Fehlerbehandlung in einer eigenen Funktion abgehandelt werden (`.catch()`). Mit diesem Konzept können Abläufe lesbar programmiert werden. Für vorheriges Beispiel ergibt sich folgender Code: 
 ```js
 doFirstThing()
 .then(function doSecondThing() {
-  //Code here}
+  //Code here
+  }
 ).then(function doThirdThing() {
-  // Code here}
+  // Code here
+  }
 );
 ```
 Um dies zu ermöglichen muss eine Funktion jedoch ein Promise Objekt zurückgeben. Die Details hierzu werden nicht behandelt, jedoch ist anzumerken dass viele Module dieses Konzept nicht anbieten. In diesem Fall kann das Konzept der Promises nicht benutzt werden.
