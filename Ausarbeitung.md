@@ -364,40 +364,104 @@ Es ist möglich mit xvfb (X Virtual Framebuffer zur Emulation von Displays an Se
 
 ### Werkzeuge (Michi)
 
+Die folgenden Kapitel diskutieren die verschiedenen Werkzeuge, die bei der Entwicklung von Fair Projects verwendet wurden und Alternativen, falls vorhanden.
+
+#### Dependency Management
+
+In jeder Node Installation ist der bereits erwähnte Node Package Manager npm integriert. Dieser wird zur lokalen und globalen Installtion von Node Anwendungen und Bibliotheken verwendet.
+
+Für Abhängigkeiten im Frontend Bereich hat sich [Bower](http://bower.io/) durchgesetzt.
+
+Um die Installation zu erleichtern führt npm bei der Installation der Abhängigkeiten anschließend `bower install` aus.
+
 #### Build Management
 
- - Grunt, gulp, broccoli
- - viele Plugins, die Teils unersetzlich sind
- - Plugins haeuftig out of date
- - zu viele Alternativen
- - wenig Backendunterstützung (nicht nötig?)
- - viele Plugins die sehr viel Arbeit abnehmen, aber leider auch oft nicht lange unterstuetzt werden
+Build Management ist v.a. aus kompilierten Sprachen wie C oder Java bekannt. Bekannte Vertreter hierfür sind z.B. Make, Ant, Maven oder Gradle. Aber auch in Skriptsprachen wie Ruby (Rake), Python (PyMake), PHP (Phing) oder Javascript ist Build Management erforderlich.
+
+Die hier vorgestellten Werkzeuge zum Build Management sind nicht nur für MEAN Anwendungen geeignet, sondern finden in den meisten Webanwendungen Verwendung im Frontend Bereich.
+
+Einfache Skripte können via npm ausgeführt werden und werden automatisch von den meisten Continuous Integration Servern unterstützt. Travis z.B. führt automatisch `npm install` und `npm test` aus.
+
+Für komplexere Aufgaben ist npm nicht geeignet und i.d.R. leitet npm auf ein spezielles Build Management Werkzeug weiter.
+
+Fair Projects verwendet [Grunt](gruntjs.com), da es hierfür die meisten Erweiterungen gibt. [Gulp](http://gulpjs.com/) ist ein weiterer bekannter Vertreter und vertritt den Ansatz Code over Configuration.
+
+Grunt automatisiert bei Fair Projects folgende Aufgaben:
+
+ - statische Analysen der Javascript Dateien
+ - komprimieren und kombinieren der Frontend Assets
+ - startet den Node Server
+ - ausführen aller Tests
+ - erneutes Laden der Anwendung im Browser
+
+Bei Änderungen an Projektdateien werden die nötigen Aktionen automatisch erneut ausgeführt. So führen z.B. Änderungen am Frontend dazu, dass die Anwendung im Browser neu geladen wird und Änderungen im Backend starten zusätzlich den Server neu.
+
+Sehr viele der Programme v.a. bzgl. den Frontend Assets sind in Javascript geschrieben worden. Die Grunt Erweiterungen selbst sind meist nur Wrapper für ein Konsolenskript (z.B. [grunt-uncss](https://github.com/addyosmani/grunt-uncss) für [uncss](https://github.com/giakki/uncss)). Die gleiche Funktionalität für z.B. ein Maven Plugin zur Verfügung zu stellen wäre wenig Aufwand und somit könnte auch ein Java Projekt mit nur einem Werkzeug zum Build Management auskommen.
+
+Das Build Management ist somit kein reines Argument für MEAN, da die meisten Aufgaben die von Grunt erledigt werden das Frontend betreffen und dies Browser-bedingt immer Javascript ist.
 
 #### Qualitätssicherung
 
- - sehr wenig vorhanden
- - Memory Leaks 
- - wenig statische Analyse (teils Sprach-bedingt)
- - checkstyle
- - pmd ähnliche tools
- - dependency graphen o.ä. nicht möglich auf Grund von JS
+Wie bereits im vorigen Kapitel erwähnt, verwendet Fair Projects statische analysen um den Javascript Code zu prüfen. Ein klarer Vorteil von MEAN ist, dass die gleichen Anforderungen für das Front- und Backend gelten.
+
+Ein klarer Nachteil von Javascript ist es, dass es sehr wenig Werkzeuge zur Qualitätssicherung gibt. [JSCS](http://jscs.info/) und [JSHint](http://jshint.com/) prüfen den Code hinsichtlich Formatierung und einfachen Programmier-Regeln (z.B. Vergleich mit `===` anstatt `==` oder Anweisungen die nicht erreicht werden können).
+
+Werkzeuge welche Architektur, Abhängigkeiten oder ähnliches prüfen gibt es nicht. Auch bei der Suche nach Speicherlöchern muss man auf Werkzeugunterstützung verzichten.
+
+Viele Firmen wie Google oder Microsoft benutzen Technologien (GWT) oder Sprachen (Typescript, Dart) die typsicher sind oder mehr Struktur bieten und auf Javascript kompiliert werden können (siehe Ausblick). 
+
 
 #### Entwicklungsumgebung
 
- - ID Sprachunterstützung lässt zu wünschen übrig
+Die im vorigen Kapitel genannten Eigenschaften von Javascript führen leider dazu, dass die Entwicklungsumgebungen für Javascript nicht die gleiche Funktionalität wie bei anderen Sprachen bereitstellen kann.
+
+Selbst Autovervollständigung oder Dokumentation kann häufig nicht richtig angezeigt werden, da es in Javascript mehrere Varianten gibt Dateien einzubinden (`require`). Bei einer Sprache wie Javascript die selbst nur eine kleine API besitzt und viel auf den Einsatz von Fremdbibliotheken aufbaut, erschwert dies die Entwicklung.
+
+Werkzeuge wie Grunt, JSHint usw. werden allerdings einwandfrei unterstützt und ermöglichen ohne den Einsatz der Konsole zu arbeiten.
 
 #### Debugging und Profiling
 
- - Debugging für Front- und Backend gut
- - Profiling auch
+Sehr angenehm hingegen waren unsere Erfahrungen mit Profiling und Debugging. Da sowohl Mozilla als auch Google viel Javascript in ihren Anwendungen verwenden besitzen beide Browser gute Debugger. Die Debugger implementieren die typischen von einem Debugger erwarteten Funktionen wie Breakpoints, Watches usw.
+
+Für Debugging im Backend gibt es die Möglichkeit dies auch über den Browser ([Node Inspector](https://github.com/node-inspector/node-inspector))durchzuführen oder aber auch über Konsole oder Entwicklungsumgebung.
+
+Node Inspector und die Entwicklungsumgebung Webstorm verfügen ebenso über einen Profiler mit dem CPU und Speicherverbraucht überwacht werden können.
+
+[Quelle](https://developer.chrome.com/devtools/docs/javascript-memory-profiling)
+[Quelle](https://developer.chrome.com/devtools/docs/cpu-profiling)
 
 ### Auslieferung (Michi)
 
- - ähnlich wie in vielen anderen Sprachen
- - weniger Unterstützung durch Hosts
+#### Installation
+
+Die einzige benötigte Abhängigkeit auf einem aktuellen Linux Server sind Node und MongoDB. Beide können in der Regel über den Paketmanager der Linux Distribution installiert werden. Alternativ reicht es meist die geüwnschte Node Version als Binärdatei herunterzuladen.
+
+Die Installation von Fair Projects ist damit einfach auszuführen:
+
+```bash
+git clone https://github.com/mihaeu/fair-projects
+cd fair-projects
+
+# lädt Front- und Backend Abhängigkeiten
+npm install
+
+# Produktion: startet den Server
+node server.js
+
+# Entwicklung: startet Tests etc.
+npm install --global grunt-cli
+grunt
+```
+
+Im Vergleich zu anderen Sprachen wie Python oder PHP ist die Auslieferung einer MEAN Anwendung schwerer, aber vom Aufwand vergleichbar mit Java. Viele Webhosts unterstützen Node noch nicht, aber da größere Anwendung ohnehin einen eigenen Server mit Administration benötigen ist dies kein Kritikpunkt.  
+
+Wie bei anderen Webanwendungen muss auch bei Node der Port auf einen öffentlichen Port weitergeleitet werden. Darüber hinaus benötigt man Monitoring um Node beim Absturz automatisch neu zu starten.
+
  - Sicherheit
+ 
+#### Docker
+
  - Docker
- - Ablauf für unser Beispiel
 
 ### Security: Das KO-Kriterium für den Produktiveinsatz (Marinus)
 
