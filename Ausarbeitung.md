@@ -1,4 +1,4 @@
-	# Fair Projects - Analyse eines MEAN Stacks
+# Fair Projects - Analyse eines MEAN Stacks
 
 ## Begriffsdefinitionen (für uns)
 
