@@ -239,10 +239,13 @@ Während der Vorbereitung auf dieses Projekt fanden wir keine Quellen oder Beisp
 
 #### Frontend Unit Tests
 
- - Jasmine vs Mocha
- - Karmin als Browserdriver
- - Mocking sehr aufwändig
- - Dokumentation nicht ausführlich genug
+AngularJS unterstützt das Testframework [Jasmine](http://jasmine.github.io/) und die meisten anderen bekannten Javascript Testframeworks über 3rd-Party Erweiterungen. Wir haben uns auf Grund der mangelnden Dokumentation für das offiziell unterstützte Jasmine entschieden.
+
+In der Dokumentation von AngularJS befindet sich ein Kapitel zu Unit und E2E Testing und damit war es relativ einfach Tests zu schreiben. Vermutlich auf Grund der Unterstützung vieler verschiedener Testframeworks muss man für das Testen der verschiedenen Komponenten (Controller, Services usw.) immer den Bootstrap Code von Hand schreiben. Dies ist nicht nur aufwändig, sondern auch fehlerträchtiger, als wenn AngularJS nur ein Testframework unterstützen würde und die Funktionalität für das Testen ihrer Komponenten vorgeben.
+
+Da die Tests abhängig von der jeweiligen Browserumgebung sind, müssen die Tests in verschiedenen Browsern ausgeführt werden (das Kapitel [Testautomatisierung](Testautomatisierung) beschriebt Alternativen). Fair Projects verwendet [Karma](http://karma-runner.github.io/0.13/index.html) um die Tests automatisiert auf verschiedenen Browsern auszuführen.
+
+TODO evtl. hier noch auf Mockproblematik mit Jasmine verweisen oder auf das nächste Kapitel verweisen
 
 #### Backend Unit Tests
 
