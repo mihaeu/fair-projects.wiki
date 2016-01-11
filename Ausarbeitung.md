@@ -59,6 +59,10 @@ Ziel dieser Arbeit ist es anhand einer Fallstudie die Vor- und Nachteile einer a
 
 ### MongoDB (Fabian)
 
+Einleitung
+
+Die Entwicklung von MongoDB wurde im Jahr 2007 von dem Unternehmen 10gen ins Leben gerufen. Hierfür wurde die Programmiersprache C++ verwendet. Da die Datenmengen durch Big Data heutzutage rasant steigen (https://www.fraunhofer.de/content/dam/zv/de/forschungsthemen/kommunikation/bigdata/Innovationspotenzialanalyse_Big-Data_Fraunhofer-IAIS.pdf) werden die Skalierbarkeit und die Performanz bei großen Datenmengen zu immer wichtigeren Themen. MongoDB wirbt mit agility, scalability und performance. Dies soll unter anderem durch denn Einsatz von verteilten Systemen und neuen Konzepten ermöglicht werden. Der Name mongo leitet sich aus dem Wort humongous ab, welches gigantisch bedeutet. Hierdurch wird bereits auf die Idee eine Datenbank für große Datenmengen zu entwickeln angespielt. Laut einem Ranking (db-engines.com/de/ranking) von 2016 steht MongoDB auf dem vierten Platz der populärsten Datenbanken. Damit ist sie hinter den klassischen Relationalen DBMS die populärste NoSQL Datenbank.
+
  - dokumentbasierte DB
  - schnell umzusetzen für seeehr einfache Use Cases
  - langsam bei grossen Datenmengen
