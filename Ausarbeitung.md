@@ -61,23 +61,30 @@ Ziel dieser Arbeit ist es anhand einer Fallstudie die Vor- und Nachteile einer a
 
 #### Einleitung
 
-Die Entwicklung von MongoDB wurde im Jahr 2007 von dem Unternehmen 10gen ins Leben gerufen. Hierfür wurde die Programmiersprache C++ verwendet. Da die Datenmengen durch BigData heutzutage rasant steigen (https://www.fraunhofer.de/content/dam/zv/de/forschungsthemen/kommunikation/bigdata/Innovationspotenzialanalyse_Big-Data_Fraunhofer-IAIS.pdf) werden die Skalierbarkeit und die Performanz bei großen Datenmengen zu immer wichtigeren Themen. MongoDB wirbt mit agility, scalability und performance. Dies soll durch denn Einsatz von verteilten Systemen ermöglicht werden. Der Name mongo leitet sich aus dem Wort humongous ab, welches gigantisch bedeutet. Hierdurch wird auf die Idee eine Datenbank für große Datenmengen zu entwickeln angespielt. Laut einem Ranking (https://db-engines.com/de/ranking) von 2016 steht MongoDB auf dem vierten Platz der populärsten Datenbanken. Damit ist sie hinter drei klassischen RDBMS  (Relational Database Management System) die populärste NoSQL-Datenbank.
+Die Entwicklung von MongoDB wurde im Jahr 2007 von dem Unternehmen 10gen ins Leben gerufen. Hierfür wurde die Programmiersprache C++ verwendet. Da die Datenmengen durch BigData heutzutage rasant steigen (https://www.fraunhofer.de/content/dam/zv/de/forschungsthemen/kommunikation/bigdata/Innovationspotenzialanalyse_Big-Data_Fraunhofer-IAIS.pdf) werden die Skalierbarkeit und die Performanz bei großen Datenmengen zu immer wichtigeren Themen. MongoDB wirbt mit agility, scalability und performance. Dies soll durch denn Einsatz von verteilten Systemen ermöglicht werden. Der Name mongo leitet sich aus dem Wort humongous ab, welches gigantisch bedeutet. Hierdurch wird auf die Idee eine Datenbank für große Datenmengen zu entwickeln angespielt. Laut einem Ranking (https://db-engines.com/de/ranking) von 2016 steht MongoDB auf dem vierten Platz der populärsten Datenbanken. Damit ist sie hinter drei klassischen Relational Database Management System (RDBMS) die populärste NoSQL-Datenbank.
 
 #### Konzepte
 
-Die Replikationen spielen bei NoSQL-Datenbanken eine zentrale Rolle. Die Replikationen bestimmen über die Synchronisierung von Daten über mehrere Server. Bei MongoDB funktionieren diese nach dem Master-Slave-Prinzip. D.h. es existiert ein Replikationsset. Dieses besteht aus einem primären und beliebig vielen sekundären Knoten. Alle Schreiboperationen gehen nur an den primären Knoten. Dieser synchronisiert seine sekundären Knoten erst nach und nach. Das bedeutet, dass die Daten für eine gewisse Zeit inkonsistent sind. Es kann daher keine Konsistenz zum Transaktionszeitpunkt garantiert werden wie bei RDBMS. Ein Vorteil ist, dass ein automatischer failover möglich ist. Falls also der primäre Knoten nicht erreicht werden kann wird ein ehemals sekundärer Knoten zum neuen primären. Bei  Leseoperationen dagegen kann auch auf die sekundären Knoten zugegriffen werden, um einen Skalierungseffekt zu erhalten. Einen Flaschenhals stellen also die Schreiboperationen dar, die Leseoperationen eher nicht. Dies birgt allerdings das Risiko alte Datenstände zurückzubekommen. Der daraus resultierende erhöhte Speicherbedarf fällt dank dem Einsatz verteilter Systeme nicht ins Gewicht. Allerdings sorgen die Replikationen für eine hohe Verfügbarkeit und dienen auch als Backup der Daten.
+Eine herkömmliche RDBMS besteht aus Datenbanktabellen, die einem festen Schema unterliegen. Bei MongoDB dagegen handelt es sich um eine Schema-freie, dokumentenbasierte Open-Source-Datenbank. Diese beinhaltet Sammlungen, die jeweils aus mehreren Dokumente ohne ein festes Schema bestehen. Jedes Dokument darin kann sich von den Feldern uns Strukturen von den anderen unterscheiden. Dokumente bestehen aus mehreren Schlüsselwert-Paaren und stellen die Basiseinheit für Daten dar. Anstatt Daten mit Relationen zu verknüpfen werden die Dokumente verschachtelt.
+
+Die Replikationen spielen bei NoSQL-Datenbanken eine zentrale Rolle. Die Replikationen bestimmen über die Synchronisierung von Daten über mehrere Server. Bei MongoDB funktionieren diese nach dem Master-Slave-Prinzip. D.h. es existiert ein Replikationsset. Dieses besteht aus einem primären und beliebig vielen sekundären Knoten. Alle Schreiboperationen gehen nur an den primären Knoten. Dieser synchronisiert seine sekundären Knoten erst nach und nach. Das bedeutet, dass die Daten für eine gewisse Zeit inkonsistent sind. Es kann daher keine Konsistenz zum Transaktionszeitpunkt garantiert werden wie bei RDBMS. Im schlimmsten Fall funktioniert die Schreiboperation auf den primären Knoten und dieser fällt bevor er die Schreiboperation an die sekundären Knoten weitergegeben hat aus. Dies führt nämlich zu Datenverlust, MongoDB denkt aber die Operation wurde erfolgreich durchgeführt. Ein Vorteil ist, dass ein automatischer failover möglich ist. Falls also der primäre Knoten nicht erreicht werden kann wird ein ehemals sekundärer Knoten zum neuen primären. Bei  Leseoperationen dagegen kann auch auf die sekundären Knoten zugegriffen werden, um einen Skalierungseffekt zu erhalten. Einen Flaschenhals stellen also die Schreiboperationen dar, die Leseoperationen eher nicht. Dies birgt allerdings das Risiko alte Datenstände zurückzubekommen. Der daraus resultierende erhöhte Speicherbedarf fällt dank dem Einsatz verteilter Systeme nicht ins Gewicht. Allerdings sorgen die Replikationen für eine hohe Verfügbarkeit und dienen auch als Backup der Daten.
+
+Um denn in der heutigen Zeit nicht ungewöhnlichen wachsenden Datenmengen zu begegnen gibt es automatisches Sharding. Dieses sorgt für die Verteilung der Daten über mehrere Systeme. Dies wird auch als horizontale Skalierung bezeichnet.
+
+Die Daten werden im sogenannten BSON Format gespeichert und ausgetauscht.
+
+BASE
+
+#### Usecases
+
+- rapid prototyping
+- Leselastige Anwendungen
+
+#### Mongoose
+
+Bei Mongoose handelt es sich um ein Modul für NodeJS. Object Data Modelling (ODM)
 
 
-
- - dokumentbasierte DB
- - schnell umzusetzen für seeehr einfache Use Cases
- - langsam bei grossen Datenmengen
- - Zugriff langsam? (ueber die REST Schnittstelle oder nicht?)
- - JSON/BSON basiert
- - konzeptionelle Probleme beim Abbilden von Beziehungen
- - Wie haben wir es verwendet? Grobe Datenstruktur?
- - Mongoose und unser Einsatz davon
- - welche Probleme gab es dabei (active record, schlechte doku)
 
 ### Express (Michi)
 
@@ -570,4 +577,3 @@ Wird von manchen als möglicher Nachfolger für MEAN.io angesehen.
 Angabe wer welchen Teil verfasst hat
 
 ### Literaturverzeichnis
-
