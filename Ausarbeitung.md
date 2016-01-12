@@ -59,11 +59,14 @@ Ziel dieser Arbeit ist es anhand einer Fallstudie die Vor- und Nachteile einer a
 
 ### MongoDB (Fabian)
 
-Einleitung
-
-Einleitung
+#### Einleitung
 
 Die Entwicklung von MongoDB wurde im Jahr 2007 von dem Unternehmen 10gen ins Leben gerufen. Hierfür wurde die Programmiersprache C++ verwendet. Da die Datenmengen durch BigData heutzutage rasant steigen (https://www.fraunhofer.de/content/dam/zv/de/forschungsthemen/kommunikation/bigdata/Innovationspotenzialanalyse_Big-Data_Fraunhofer-IAIS.pdf) werden die Skalierbarkeit und die Performanz bei großen Datenmengen zu immer wichtigeren Themen. MongoDB wirbt mit agility, scalability und performance. Dies soll durch denn Einsatz von verteilten Systemen ermöglicht werden. Der Name mongo leitet sich aus dem Wort humongous ab, welches gigantisch bedeutet. Hierdurch wird auf die Idee eine Datenbank für große Datenmengen zu entwickeln angespielt. Laut einem Ranking (https://db-engines.com/de/ranking) von 2016 steht MongoDB auf dem vierten Platz der populärsten Datenbanken. Damit ist sie hinter drei klassischen RDBMS  (Relational Database Management System) die populärste NoSQL-Datenbank.
+
+#### Konzepte
+
+Die Replikationen spielen bei NoSQL-Datenbanken eine zentrale Rolle. Die Replikationen bestimmen über die Synchronisierung von Daten über mehrere Server. Bei MongoDB funktionieren diese nach dem Master-Slave-Prinzip. D.h. es existiert ein Replikationsset. Dieses besteht aus einem primären und beliebig vielen sekundären Knoten. Alle Schreiboperationen gehen nur an den primären Knoten. Dieser synchronisiert seine sekundären Knoten erst nach und nach. Das bedeutet, dass die Daten für eine gewisse Zeit inkonsistent sind. Es kann daher keine Konsistenz zum Transaktionszeitpunkt garantiert werden wie bei RDBMS. Ein Vorteil ist, dass ein automatischer failover möglich ist. Falls also der primäre Knoten nicht erreicht werden kann wird ein ehemals sekundärer Knoten zum neuen primären. Bei  Leseoperationen dagegen kann auch auf die sekundären Knoten zugegriffen werden, um einen Skalierungseffekt zu erhalten. Einen Flaschenhals stellen also die Schreiboperationen dar, die Leseoperationen eher nicht. Dies birgt allerdings das Risiko alte Datenstände zurückzubekommen. Der daraus resultierende erhöhte Speicherbedarf fällt dank dem Einsatz verteilter Systeme nicht ins Gewicht. Allerdings sorgen die Replikationen für eine hohe Verfügbarkeit und dienen auch als Backup der Daten.
+
 
 
  - dokumentbasierte DB
