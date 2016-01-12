@@ -59,15 +59,32 @@ Ziel dieser Arbeit ist es anhand einer Fallstudie die Vor- und Nachteile einer a
 
 ### MongoDB (Fabian)
 
- - dokumentbasierte DB
- - schnell umzusetzen für seeehr einfache Use Cases
- - langsam bei grossen Datenmengen
- - Zugriff langsam? (ueber die REST Schnittstelle oder nicht?)
- - JSON/BSON basiert
- - konzeptionelle Probleme beim Abbilden von Beziehungen
- - Wie haben wir es verwendet? Grobe Datenstruktur?
- - Mongoose und unser Einsatz davon
- - welche Probleme gab es dabei (active record, schlechte doku)
+#### Einleitung
+
+Die Entwicklung von MongoDB wurde im Jahr 2007 von dem Unternehmen 10gen ins Leben gerufen. Hierfür wurde die Programmiersprache C++ verwendet. Da die Datenmengen durch BigData heutzutage rasant steigen (https://www.fraunhofer.de/content/dam/zv/de/forschungsthemen/kommunikation/bigdata/Innovationspotenzialanalyse_Big-Data_Fraunhofer-IAIS.pdf) werden die Skalierbarkeit und die Performanz bei großen Datenmengen zu immer wichtigeren Themen. MongoDB wirbt mit agility, scalability und performance. Dies soll durch denn Einsatz von verteilten Systemen ermöglicht werden. Der Name mongo leitet sich aus dem Wort humongous ab, welches gigantisch bedeutet. Hierdurch wird auf die Idee eine Datenbank für große Datenmengen zu entwickeln angespielt. Laut einem Ranking (https://db-engines.com/de/ranking) von 2016 steht MongoDB auf dem vierten Platz der populärsten Datenbanken. Damit ist sie hinter drei klassischen Relational Database Management System (RDBMS) die populärste NoSQL-Datenbank.
+
+#### Konzepte
+
+Eine herkömmliche RDBMS besteht aus Datenbanktabellen, die einem festen Schema unterliegen. Bei MongoDB dagegen handelt es sich um eine Schema-freie, dokumentenbasierte Open-Source-Datenbank. Diese beinhaltet Sammlungen, die jeweils aus mehreren Dokumente ohne ein festes Schema bestehen. Jedes Dokument darin kann sich von den Feldern und Strukturen von den anderen unterscheiden. Dokumente bestehen aus mehreren Schlüsselwert-Paaren und stellen die Basiseinheit für Daten dar. Die hierbei verwendbaren Datentypen sind die bekannten Standard-Datentypen (Integer, Float, Boolean, String, Array), Date, Embedded-Doc, DBRef und ObjectID. Es gibt unterschiedliche Wege in der Datenbank zu referenzieren. Dies kann durch Verschachtelung der Dokumente geschehen. Allerdings führt dies zu einer hohen Komplexität, wenn ein update auf eine verschachtelte Information durchgeführt werden soll. Bei der ObjectID handelt es sich um die Standard ID, die jedes Dokument aufweist. Diese wird bei der Erzeugung eines jeden Dokuments generiert und ist durch ihren komplexen Aufbau eindeutig. Durch Verwendung der ObjectID können auch Referenzen hergestellt werden. Bei Verwendung von ObjectID handelt es sich im Gegensatz zu verschachtelten Dokumenten um einen "echten" Join. Der DBRef entspricht dem Fremdschlüssel aus dem RDBMS. Also dient er als Identifier für Dokument / Collection / Datenbank. MongoDB verwendet eine integrierte Query Language. Durch diese können die Create, Read, Update, Delete (CRUD) Operationen realisiert werden.
+
+Die Replikationen spielen bei NoSQL-Datenbanken eine zentrale Rolle. Die Replikationen bestimmen über die Synchronisierung von Daten über mehrere Server. Bei MongoDB funktionieren diese nach dem Master-Slave-Prinzip. D.h. es existiert ein Replikationsset. Dieses besteht aus einem primären und beliebig vielen sekundären Knoten. Alle Schreiboperationen gehen nur an den primären Knoten. Dieser synchronisiert seine sekundären Knoten erst nach und nach. Das bedeutet, dass die Daten für eine gewisse Zeit inkonsistent sind. Es kann daher keine Konsistenz zum Transaktionszeitpunkt garantiert werden wie bei RDBMS. Im schlimmsten Fall funktioniert die Schreiboperation auf den primären Knoten und dieser fällt bevor er die Schreiboperation an die sekundären Knoten weitergegeben hat aus. Dies führt nämlich zu Datenverlust, MongoDB denkt aber die Operation wurde erfolgreich durchgeführt. Ein Vorteil ist, dass ein automatischer failover möglich ist. Falls also der primäre Knoten nicht erreicht werden kann wird ein ehemals sekundärer Knoten zum neuen primären. Bei  Leseoperationen dagegen kann auch auf die sekundären Knoten zugegriffen werden, um einen Skalierungseffekt zu erhalten. Einen Flaschenhals stellen also die Schreiboperationen dar, die Leseoperationen eher nicht. Dies birgt allerdings das Risiko alte Datenstände zurückzubekommen. Der daraus resultierende erhöhte Speicherbedarf fällt dank dem Einsatz verteilter Systeme nicht ins Gewicht. Allerdings sorgen die Replikationen für eine hohe Verfügbarkeit und dienen auch als Backup der Daten.
+
+Um denn in der heutigen Zeit nicht ungewöhnlichen wachsenden Datenmengen zu begegnen gibt es automatisches Sharding. Dieses sorgt für die Verteilung der Daten über mehrere Systeme. Dies wird auch als horizontale Skalierung bezeichnet. Dies bietet vielfältige Vorteile. Zum einen verursacht das vertikales Skalieren, also der Einsatz immer besserer Hardware exponentielle Kosten. Zum anderenen ist der Lokale Speicher möglicherweise einfach nicht groß genug. Die Komponenten sind Shards, Config Server und mongos. Jedes Shard entspricht einem oben beschriebenen Replikationsset. Die Config Server beinhalten die Metadaten von dem Cluster. Sprich eine Map von den angefragten Daten und wo sie gespeichert sind. Um Redundanz und Verfügbarkeit zu gewährleisten muss es drei Config Server geben. Dann gibt es noch die mongos. Diese werden von der Applikation angesprochen und führen die query Kommandos aus.
+
+Die Daten werden im sogenannten BSON Format gespeichert und ausgetauscht.
+
+BASE
+
+#### Usecases
+
+- rapid prototyping
+- Leselastige Anwendungen
+
+#### Mongoose
+
+Bei Mongoose handelt es sich um ein Modul für NodeJS. Object Data Modelling (ODM)
+
+
 
 ### Express (Michi)
 
@@ -179,24 +196,41 @@ Die aktuelle Implementierung legt Benutzer in der MongoDB Datenbank ab, verifizi
 
 ### AngularJS (Markus)
 
-Das Front-end Framework Angular.js wurde 2009 von Google entwickelt und dient der Entwicklung JavaScript-basierter Webanwendungen.
+AngularJS ist eines der bekanntesten JavaScript Frameworks welches 2009 von Google veröffentlicht wurde. Es stellt einen Aufsatz zu reinen HTML-Seiten dar. Klassische Websites setzen meist auf PHP im Backend, welcher bei jedem Aufruf ein einzelne HTML Webseite generiert. Beim Durchführen einer Aktion wie beispielsweise dem aufrufen einer Detailansicht wird ein neuer Request an das PHP Backend durchgeführt und eine komplett neue HTML Webseite zurück geliefert. Die Webanwendung ist dabei ausgelegt auf Thin Clients. Der HTML Part davon ist dazu meist passiv und dient nur zur Anzeige. Im MEAN Stack übernimmt AngularJS dabei die Aufgabe mehr Logik aus dem Backend in die View zu übernehmen. Daraus folgt auch, dass es mehr auf Fat Clients ausgelegt ist die viele Berechnungen und Abläufe erledigen ohne den Anwendungsstatus bei jeder Aktion neu generieren zu lassen. Dieser generelle Unterschied zu den klassischen Websites wird unterschieden durch den Begriff "stateful". Der View ist im Gegensatz zu stateless der komplette Status der Webanwendung bekannt. Die Daten werden dabei im Browser zwischengespeichert. Zur Synchronisation mit dem Server werden nur die geänderten Daten in beide Richtungen ausgetauscht.
+Ein weiteres Grundprinzip von Angular ist es sogenannte Single-Page-Anwendungen zu machen. Bei dem Wechseln einer Seite zu beispielsweise einer Detailansicht wird kein neuer HTTP-Request verschickt, der die Seite austauscht. Manche Daten sind der Webanwendung bereits bekannt. Ist die Ansicht zum Beispiel die Übersicht aller Projekte aus dem Fallbeispiel, werden durch einen Klick auf ein einzelnes Projekt nur die noch fehlenden Daten angefordert. In der Listenansicht ist der Titel bereits vorhanden, daher wird nur noch die Beschreibung und die Teilnehmer vom Backend benötigt. Der komplette Rest der Seite kann dabei unverändert bestehen bleiben. Dadurch wird bei jedem Request viel Overhead eingespart.
 
-Vorteile
- - two-way data binding
- - extends HTML
- - dependency injection
- - Module
- - MVC Komponenten
- - Testbarkeit
+Um trotz Single-Page-Anwendung auf bestimmte Teile einer Anwendung mittels URL zugreifen zu können ist ein Routing nötig. Wie in dem Beispiel TODO zu sehen, wird für jeden einzelnen Pfad der URL angegeben welches Template verwendet werden soll und welcher Controller. Mit der .otherwise Funktion kann ein sogenannter Fallback implementiert werden für einen Aufruf der Hauptseite. Innerhalb der URL können auch gleich Parameter mit Hilfe von vorangestellten Doppelpunkten angegeben werden die automatisch die erfolgte Eingabe in der URL im entsprechenden Controller bereitstellen.
 
-Nachteile
- - langsam bei complexen Apps
- - führt zu relativ großer Codebase
- - Einstieg leicht, aber steile Lernkurve
+Zur Darstellung der Daten setzt Angular auf das Model View ViewModel Prinzip (MVVM), das von Microsoft entwickelt wurde. Für diesen Einsatzweck ist es passender als beispielsweise Model View Controller (MVC), da das ViewModel ein two-way data-binding zwischen der View und dem Model ermöglicht. Anders als viele zuerst vermuten, stellt das ViewModel dabei keinen Ersatz für den Controller dar. Dieser ist zwar nicht explizit in der Abkürzung genannt, wird aber weiterhin benötigt. Im Unterschied zu MVVM werden in MVC bei Änderungen im View nicht automatisch im Model aktualisiert. Das ViewModel hat daher die Aufgabe jede Änderung in der View auch an das Model zu übertragen und auch umgekehrt in die andere Richtung. Wird beispielsweise das Model geändert wird diese Änderung sofort an die View übertragen.
+Eines der Alleinstellungsmerkmale von AngularJS unter den JavaScript Frameworks stellt Dependency Injection dar. Es ist ein Entwurfsmuster mit dem Abhängigkeiten zentral aufgelöst werden können. Die benötigten Objekte werden zur Laufzeit zur Verfügung gestellt. Dadurch wird die Austauschbarkeit erhöht und auch das Testen der Anwendung in dem Teile durch Mock-Objekte ausgetauscht werden. Näheres dazu dann im Kapitel zur Testbarkeit.
 
- - v1
- - viele Plugins, aber häufig ohne Maintainer
- - das neue jQuery?
+
+AngularJS sieht für die Strukturierung folgendes vor:
+	- Module
+	- Models
+	- View-Templates
+	- Controller
+	- Scopes
+	- Filter
+	- Services
+Diese Komponenten können mittels eines Dependency Containers zusammengeführt werden. Dadurch wird ein modulares Design ermöglicht welches Komponenten austauschbar macht.
+Module:
+Alle zusammengehörenden Komponenten einer Anwendung werden zur besseren Trennung in Module strukturiert. Auch hier kommt das Konzept von Dependency Injection zum Tragen. In einem Modul können wiederum weitere Module eingebunden werden.
+Models:
+AngularJS gibt für Models keine besonderen Klassen vor von denen geerbt werden müsste. Diese stellen dadurch klassische JavaScript Objekte dar, die einen Aspekt der Domäne repräsentieren.
+View-Templates:
+Das sind in der Regel Teile von HTML Seiten die mit Platzhaltern oder bestimmten Angular-Direktiven gefüllt sind. Beispielsweise der Platzhalter {{myVariable}} wird im HTML Quelltext durch die Variable aus dem Controller ausgetauscht. Direktiven erlauben die Erweiterung des HTML um Tags. Dabei gibt es viele nützliche Funktionen wie beispielsweise Objekte in einer Schleife durch zu iterieren. 
+Controller:
+In AngularJS werden Controller hauptsächlich zur Erstellung von Scopes verwendet. Die Controller fallen dadurch auch recht kompakt aus. Das heißt für jede CRUD Operation (Create Read Update Delete) und für jedes Model wird in AngularJS ein eigener Controller erstellt. Beispielsweise ein ShowProjectsController. Oftmals werden die Controller auch mit Ctrl abgekürzt. In unserem Fallbeispiel haben wir uns aber zugunsten der besseren Verständlichkeit dagegen entschieden. Jede komplexere Logik sollte in eigenen Services ausgelagert werden und wieder mittels Dependency Injection eingebunden werden. 
+Scopes:
+Scopes bündeln die Daten und Funktionen eines Controllers und ermöglichen die Kommunikation zwischen Controllern untereinander. Sie beziehen sich immer nur auf einen bestimmten Abschnitt innerhalb des DOM (Document Object Model)
+Filter: Haben wir glaub ich nicht wirklich verwendet? TODO
+Services:
+In unserer Beispielanwendung haben wir beispielsweise den $resource Service eingebunden. Damit wird ermöglicht, dass unsere REST Schnittstelle angesprochen werden kann. Services werden generell als Singleton instanziiert.
+
+Zur Selektierung von Elementen verwendet AngularJS ein integriertes jQuery Lite (jqLite). Falls jQuery ebenfalls ausgeliefert wird, wird auch diese jQuery Version von AngularJS verwendet und nicht jqLite.
+
+Aktuell befindet sich AngularJS in der Version 1.4.8. Es ist jedoch schon seit längerer Zeit bekannt, dass die nächste große Version 2.0 nicht abwärtskompatibel sein wird mit Version 1.x. Version 2.0 befindet sich im Moment noch im Beta Stadium und es ist noch nicht abzusehen wann es veröffentlicht wird. Aus diesem Grund haben wir uns auch dagegen entschieden auf Version 2.0 zu setzen. Je nach geplanter Lebensdauer der Webanwendung sollte entschieden werden ob ein Einsatz in Frage kommt.
 
 ### Node.js (Marinus)
 
@@ -570,4 +604,3 @@ Wird von manchen als möglicher Nachfolger für MEAN.io angesehen.
 Angabe wer welchen Teil verfasst hat
 
 ### Literaturverzeichnis
-
