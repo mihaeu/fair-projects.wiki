@@ -485,15 +485,17 @@ npm install --global grunt-cli
 grunt
 ```
 
-Im Vergleich zu anderen Sprachen wie Python oder PHP ist die Auslieferung einer MEAN Anwendung schwerer, aber vom Aufwand vergleichbar mit Java. Viele Webhosts unterstützen Node noch nicht, aber da größere Anwendung ohnehin einen eigenen Server mit Administration benötigen ist dies kein Kritikpunkt.  
+Im Vergleich zu anderen Sprachen wie Python oder PHP ist die Auslieferung einer MEAN Anwendung schwerer, aber vom Aufwand vergleichbar mit Java. Viele Webhosts unterstützen Node noch nicht, aber da größere Anwendung ohnehin einen eigenen Server mit Administration benötigen ist dies kein Kritikpunkt. Beliebt für die Auslieferung sind sog. PaaS (Plattform as a Service) Anbieter wie z.B. Heroku oder EngineYard. Häufiges Ausliefern der Anwendung ist damit einfach, jedoch steigen die Kosten bei hoher Last, so dass sich eigene Server ab einer bestimmten Größe lohnen. 
 
-Wie bei anderen Webanwendungen muss auch bei Node der Port auf einen öffentlichen Port weitergeleitet werden. Darüber hinaus benötigt man Monitoring um Node beim Absturz automatisch neu zu starten.
-
- - Sicherheit
+Darüber hinaus benötigt man Monitoring um Node beim Absturz oder falls es zu einem Memoryloch kam, automatisch neu zu starten.
  
 #### Docker
 
- - Docker
+Fair Projects nutzt Docker um das Setup der verschiedenen Komponenten am Server zu automatisieren (Provisioning). Die Anwendung wird beim Anbieter Digital Ocean auf einem einfachen Server ausgeführt.
+
+Der Vorteil an diesem Ansatz ist zum einen, dass die Konfiguration der Software kompatibel zur Version der Software ist, da beides versioniert wird. Ebenso ist es sehr einfach die Anwendung horizontal (und theoretisch auch) vertikal zu skalieren.
+
+Die Kombination aus MongoDB und Node lässt sich somit leicht skalieren (falls Sessions in der Datenbank gespeichert werden) und bei steigender Last können auf Mausklick neue Instanzen gestartet werden.
 
 ### Security: Das KO-Kriterium für den Produktiveinsatz (Marinus)
 
