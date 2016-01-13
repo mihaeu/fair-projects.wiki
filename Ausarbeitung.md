@@ -80,9 +80,17 @@ BASE
 
 #### Mongoose
 
-Bei Mongoose handelt es sich um ein Modul für NodeJS. Object Data Modelling (ODM)
+Bei Mongoose handelt es sich um eine Bibliothek für das Node Framework. Durch diese Bibliothek soll Object Data Modelling (ODM) im Zusammenhang mit MongoDB als Datenbank ermöglicht werden.
 
+Der Hauptvorteil von Mongoose besteht in der Abstraktion von Daten der MongoDB. Viele Entwickler, die es vorher mit SQL-Datenbanken zu tun hatten dürften damit wesentlich besser zurecht kommen, als mit den dynamischen Sammlungen von MongoDB. Durch das Verwenden von Schemas und Models können Strukturen definiert werden.
 
+Außerdem bietet diese Bibliothek auch noch einige andere Funktionalitäten. Unter anderem zum Einsatz von Middleware, Plug-Ins und zur Validierung.
+
+Mongoose verwendet das Konzept Active Records. Dies ist ein durchaus umstrittenes Konzept, da es auf der einen Seite als leicht und schnell erlernbar gesehen wird, allerdings auf der anderen Seite das Testen erschwert und zu Flaschenhälsen in der Performanz führt.
+
+Die Dokumentation auf der offiziellen Webseite ist sehr unübersichtlich. Hierdurch wird das Arbeiten mit dieser Bibliothek erschwert.
+
+Die aktuelle Version von Mongoose wurde im März 2015 als 4.0.0 veröffentlicht. Diese unterstützt nun den neuen MongoDB Server und hat einige Änderungen und Features mitgebracht. Unter anderem wurde das Validierungssystem überarbeitet.
 
 ### Express (Michi)
 
