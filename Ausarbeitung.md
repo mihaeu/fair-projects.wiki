@@ -59,7 +59,7 @@ Grund genug sich näher mit den einzelnen Komponenten zu beschäftigen.
 
 #### Einleitung
 
-Die Entwicklung von MongoDB wurde im Jahr 2007 von dem Unternehmen 10gen ins Leben gerufen. Hierfür wurde die Programmiersprache C++ verwendet. Da die Datenmengen durch BigData heutzutage rasant steigen (https://www.fraunhofer.de/content/dam/zv/de/forschungsthemen/kommunikation/bigdata/Innovationspotenzialanalyse_Big-Data_Fraunhofer-IAIS.pdf) werden die Skalierbarkeit und die Performanz bei großen Datenmengen zu immer wichtigeren Themen. MongoDB wirbt mit agility, scalability und performance. Dies soll durch denn Einsatz von verteilten Systemen ermöglicht werden. Der Name mongo leitet sich aus dem Wort humongous ab, welches gigantisch bedeutet. Hierdurch wird auf die Idee eine Datenbank für große Datenmengen zu entwickeln angespielt. Laut einem Ranking (https://db-engines.com/de/ranking) von 2016 steht MongoDB auf dem vierten Platz der populärsten Datenbanken. Damit ist sie hinter drei klassischen Relational Database Management System (RDBMS) die populärste NoSQL-Datenbank.
+Die Entwicklung von MongoDB wurde im Jahr 2007 von dem Unternehmen 10gen ins Leben gerufen. Hierfür wurde die Programmiersprache C++ verwendet. Da die Datenmengen durch BigData heutzutage rasant steigen (https://www.fraunhofer.de/content/dam/zv/de/forschungsthemen/kommunikation/bigdata/Innovationspotenzialanalyse_Big-Data_Fraunhofer-IAIS.pdf) werden die Skalierbarkeit und die Performanz bei großen Datenmengen zu immer wichtigeren Themen. MongoDB wirbt mit Flexibilität, Skalierbarkeit und Performanz. Dies soll durch denn Einsatz von verteilten Systemen ermöglicht werden. Der Name mongo leitet sich aus dem Wort humongous ab, welches gigantisch bedeutet. Hierdurch wird auf die Idee eine Datenbank für große Datenmengen zu entwickeln angespielt. Laut einem Ranking (https://db-engines.com/de/ranking) von 2016 steht MongoDB auf dem vierten Platz der populärsten Datenbanken. Damit ist sie hinter drei klassischen Relational Database Management System (RDBMS) die populärste NoSQL-Datenbank.
 
 #### Konzepte
 
@@ -71,7 +71,7 @@ Um denn in der heutigen Zeit nicht ungewöhnlichen wachsenden Datenmengen zu beg
 
 Die Daten werden im sogenannten BSON Format gespeichert und ausgetauscht.
 
-BASE
+Bedingt durch die oben genannten Konzepte ist eine strenge Einhaltung der ACID (atomar, consistency, isolation, durability) Kriterien nicht möglich. Es wird ein Tradeoff von Konsistenz und Isolation zu einer besseren Performanz und Skalierbarkeit eingegangen. Da man auf Konsistenz allerdings nicht vollständig verzichten kann wird das abgeschwächte BASE (Basically Available, Soft state, Eventual consistency) angestrebt. Hierbei wird nur eine "weiche" Konsistenz garantiert. Dadurch steigt der Aufwand für die Anwendungsentwicklung, die daraus entstehende Probleme abfangen muss.
 
 #### Usecases
 
@@ -90,7 +90,7 @@ Mongoose verwendet das Konzept Active Records. Dies ist ein durchaus umstrittene
 
 Die Dokumentation auf der offiziellen Webseite ist sehr unübersichtlich. Hierdurch wird das Arbeiten mit dieser Bibliothek erschwert.
 
-Die aktuelle Version von Mongoose wurde im März 2015 als 4.0.0 veröffentlicht. Diese unterstützt nun den neuen MongoDB Server und hat einige Änderungen und Features mitgebracht. Unter anderem wurde das Validierungssystem überarbeitet.
+Die aktuelle Version von Mongoose wurde im Januar 2016 als 4.3.5. veröffentlicht.
 
 ### Express (Michi)
 
